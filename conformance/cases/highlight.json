@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "id": "hl-basic-html-default",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "SELECT  id,  'hello'  FROM  orders\nWHERE  total >= 100",
+        "highlighter": "html"
+      }
+    },
+    {
+      "id": "hl-basic-html-no-pre",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "test",
+        "highlighter": "html",
+        "use_pre": false
+      }
+    },
+    {
+      "id": "hl-basic-html-with-pre",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "test",
+        "highlighter": "html",
+        "use_pre": true
+      }
+    },
+    {
+      "id": "hl-html-xss-and-entities",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "SELECT '<script>alert(\"xss\")</script>', 'a & b', 'it''s fine', 'café © € — ± × ÷ ™ 🚀 日本語' FROM notes -- <b>comment</b>",
+        "highlighter": "html"
+      }
+    },
+    {
+      "id": "hl-html-binary-invalid-utf8",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql_hex": "53454c4543542022ed180e98a47a45b3bdd304b798bc5797222041532042494e415259",
+        "highlighter": "html",
+        "binary_output": true
+      }
+    },
+    {
+      "id": "hl-html-parens-unwrapped",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "SELECT COUNT(*) FROM (SELECT 1) t",
+        "highlighter": "html"
+      }
+    },
+    {
+      "id": "hl-basic-cli-default",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "SELECT  id, `name`, 'val', 42, :param -- note\nFROM orders WHERE (id > 1)",
+        "highlighter": "cli"
+      }
+    },
+    {
+      "id": "hl-basic-null-passthrough",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "  SELECT   1  \n  FROM  dual  ",
+        "highlighter": "null"
+      }
+    },
+    {
+      "id": "hl-empty-html",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "",
+        "highlighter": "html"
+      }
+    },
+    {
+      "id": "hl-empty-cli",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "",
+        "highlighter": "cli"
+      }
+    }
+  ]
+}

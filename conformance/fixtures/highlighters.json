@@ -1,0 +1,268 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "format_version": 1,
+        "php": "8.5.12",
+        "packages": {
+            "doctrine/sql-formatter": "1.5.4"
+        }
+    },
+    "group": "highlighters",
+    "cases": [
+        {
+            "id": "html-hl-token-all-types",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "highlight_token",
+                "type": 5,
+                "value": "SELECT"
+            },
+            "out": {
+                "output": "<span style=\"font-weight:bold;\">SELECT</span>"
+            }
+        },
+        {
+            "id": "html-hl-token-whitespace-unwrapped",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "highlight_token",
+                "type": 0,
+                "value": "  \n"
+            },
+            "out": {
+                "output": "  \n"
+            }
+        },
+        {
+            "id": "html-hl-token-paren-unwrapped",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "highlight_token",
+                "type": 7,
+                "value": "("
+            },
+            "out": {
+                "output": "("
+            }
+        },
+        {
+            "id": "html-hl-token-boundary-non-paren-wrapped",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "highlight_token",
+                "type": 7,
+                "value": ">="
+            },
+            "out": {
+                "output": "<span >&gt;=</span>"
+            }
+        },
+        {
+            "id": "html-hl-attributes-whitespace-null",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "attributes",
+                "type": 0
+            },
+            "out": {
+                "output": null
+            }
+        },
+        {
+            "id": "html-hl-attributes-variable-default",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "attributes",
+                "type": 11
+            },
+            "out": {
+                "output": "style=\"color: orange;\""
+            }
+        },
+        {
+            "id": "html-hl-attributes-custom-override",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "attributes",
+                "type": 2,
+                "html_attributes": {
+                    "quote": "class=\"sql-str\""
+                }
+            },
+            "out": {
+                "output": "class=\"sql-str\""
+            }
+        },
+        {
+            "id": "html-hl-error",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "highlight_error",
+                "value": ")"
+            },
+            "out": {
+                "output": "\n<span style=\"background-color: red;\">)</span>"
+            }
+        },
+        {
+            "id": "html-hl-error-message",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "highlight_error_message",
+                "value": "WARNING: unclosed parentheses or section"
+            },
+            "out": {
+                "output": "\n<span style=\"background-color: red;\">WARNING: unclosed parentheses or section</span>"
+            }
+        },
+        {
+            "id": "html-hl-output-trims-and-wraps-pre",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "output",
+                "value": "  SELECT 1  \n"
+            },
+            "out": {
+                "output": "<pre style=\"color: black; background-color: white;\">SELECT 1</pre>"
+            }
+        },
+        {
+            "id": "html-hl-output-no-pre-trims",
+            "fn": "highlighter.html",
+            "args": {
+                "method": "output",
+                "value": "  SELECT 1  \n",
+                "use_pre": false
+            },
+            "out": {
+                "output": "SELECT 1"
+            }
+        },
+        {
+            "id": "cli-hl-token-reserved",
+            "fn": "highlighter.cli",
+            "args": {
+                "method": "highlight_token",
+                "type": 5,
+                "value": "SELECT"
+            },
+            "out": {
+                "output": "\u001b[37mSELECT\u001b[0m"
+            }
+        },
+        {
+            "id": "cli-hl-token-whitespace-unwrapped",
+            "fn": "highlighter.cli",
+            "args": {
+                "method": "highlight_token",
+                "type": 0,
+                "value": "  "
+            },
+            "out": {
+                "output": "  "
+            }
+        },
+        {
+            "id": "cli-hl-token-paren-unwrapped",
+            "fn": "highlighter.cli",
+            "args": {
+                "method": "highlight_token",
+                "type": 7,
+                "value": ")"
+            },
+            "out": {
+                "output": ")"
+            }
+        },
+        {
+            "id": "cli-hl-token-word-has-reset",
+            "fn": "highlighter.cli",
+            "args": {
+                "method": "highlight_token",
+                "type": 1,
+                "value": "orders"
+            },
+            "out": {
+                "output": "orders\u001b[0m"
+            }
+        },
+        {
+            "id": "cli-hl-error",
+            "fn": "highlighter.cli",
+            "args": {
+                "method": "highlight_error",
+                "value": ")"
+            },
+            "out": {
+                "output": "\n\u001b[31;1;7m)\u001b[0m"
+            }
+        },
+        {
+            "id": "cli-hl-error-message",
+            "fn": "highlighter.cli",
+            "args": {
+                "method": "highlight_error_message",
+                "value": "WARNING: unclosed parentheses or section"
+            },
+            "out": {
+                "output": "\n\u001b[31;1;7mWARNING: unclosed parentheses or section\u001b[0m"
+            }
+        },
+        {
+            "id": "cli-hl-output-appends-newline",
+            "fn": "highlighter.cli",
+            "args": {
+                "method": "output",
+                "value": "SELECT 1"
+            },
+            "out": {
+                "output": "SELECT 1\n"
+            }
+        },
+        {
+            "id": "null-hl-token",
+            "fn": "highlighter.null",
+            "args": {
+                "method": "highlight_token",
+                "type": 5,
+                "value": "SELECT"
+            },
+            "out": {
+                "output": "SELECT"
+            }
+        },
+        {
+            "id": "null-hl-error",
+            "fn": "highlighter.null",
+            "args": {
+                "method": "highlight_error",
+                "value": ")"
+            },
+            "out": {
+                "output": ")"
+            }
+        },
+        {
+            "id": "null-hl-error-message",
+            "fn": "highlighter.null",
+            "args": {
+                "method": "highlight_error_message",
+                "value": "WARNING: unclosed parentheses or section"
+            },
+            "out": {
+                "output": " WARNING: unclosed parentheses or section"
+            }
+        },
+        {
+            "id": "null-hl-output",
+            "fn": "highlighter.null",
+            "args": {
+                "method": "output",
+                "value": "SELECT 1"
+            },
+            "out": {
+                "output": "SELECT 1"
+            }
+        }
+    ]
+}

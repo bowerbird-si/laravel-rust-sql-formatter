@@ -5,14 +5,14 @@ schema = 1
 [upstream]
 package = "doctrine/sql-formatter"
 version = "1.5.4"
-commit = "9563949f5cd3bd12a17d12fb980528bc141c5806"     # the full commit SHA of that release
+commit = "9563949f5cd3bd12a17d12fb980528bc141c5806"
 license = "MIT"
 url = "https://github.com/doctrine/sql-formatter"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
 "doctrine/sql-formatter" = "1.5.4"
@@ -23,19 +23,147 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 104
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-16
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# ---------------------------------------------------------------------------
+# Tokenizer, Token, and Cursor
+# ---------------------------------------------------------------------------
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of doctrine/sql-formatter"
+id = "tokenizer.whitespace_and_words"
+upstream = "Tokenizer::tokenize() whitespace and identifier words"
 status = "planned"
 core = true
+
+[[ability]]
+id = "tokenizer.comments"
+upstream = "Tokenizer::tokenize() line comments (--, # excluding #>, #>>, <#>) and block comments (/* ... */)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "tokenizer.quotes"
+upstream = "Tokenizer::tokenize() single, double, backtick, and SQL Server bracket quotes with escapes"
+status = "planned"
+core = true
+
+[[ability]]
+id = "tokenizer.variables"
+upstream = "Tokenizer::tokenize() @ and : variables with unquoted, quoted, backtick, and bracket names"
+status = "planned"
+core = true
+
+[[ability]]
+id = "tokenizer.numbers_and_boundaries"
+upstream = "Tokenizer::tokenize() decimal numbers and punctuation boundaries (::, ~*, operators)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "tokenizer.keywords_and_functions"
+upstream = "Tokenizer::tokenize() reserved, top-level, newline keywords, multi-word keywords, dot-prefix and CHARACTER SET lookbehinds, and SQL functions"
+status = "planned"
+core = true
+
+[[ability]]
+id = "token.methods"
+upstream = "Token::value(), type(), isOfType(), hasExtraWhitespace(), withValue()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "cursor.navigation"
+upstream = "Cursor::next(), previous(), subCursor(), and token-type skipping"
+status = "planned"
+core = false
+
+# ---------------------------------------------------------------------------
+# SqlFormatter
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "formatter.format_basic"
+upstream = "SqlFormatter::format($string, $indentString = '  ') pretty-printing and custom indentation"
+status = "planned"
+core = true
+
+[[ability]]
+id = "formatter.format_parentheses"
+upstream = "SqlFormatter::format() inline vs block parentheses, wrapping, and unmatched parenthesis errors"
+status = "planned"
+core = true
+
+[[ability]]
+id = "formatter.format_blocks_and_clauses"
+upstream = "SqlFormatter::format() CASE/WHEN/THEN/ELSE/END, BEGIN/END, LOOP/END LOOP, LIMIT, CTE WITH, window clauses, and semicolons"
+status = "planned"
+core = true
+
+[[ability]]
+id = "formatter.format_spacing_and_comments"
+upstream = "SqlFormatter::format() negative numbers, adjacent boundaries, punctuation spacing, multi-word keyword collapsing, and comments"
+status = "planned"
+core = true
+
+[[ability]]
+id = "formatter.highlight"
+upstream = "SqlFormatter::highlight($string) preserving original whitespace"
+status = "planned"
+core = true
+
+[[ability]]
+id = "formatter.compress"
+upstream = "SqlFormatter::compress($string) stripping comments and collapsing whitespace"
+status = "planned"
+core = true
+
+[[ability]]
+id = "formatter.default_highlighter"
+upstream = "SqlFormatter::__construct(null) automatic PHP_SAPI === 'cli' highlighter selection"
+status = "diverged"
+core = false
+reason = "Rust has no PHP_SAPI runtime switch; callers select NullHighlighter, HtmlHighlighter, or CliHighlighter explicitly, or configure the default highlighter in the Laravel adapter."
+
+# ---------------------------------------------------------------------------
+# Highlighters
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "highlighter.null"
+upstream = "NullHighlighter plain-text formatting and error messages"
+status = "planned"
+core = true
+
+[[ability]]
+id = "highlighter.html"
+upstream = "HtmlHighlighter HTML4 entity escaping (ENT_COMPAT | ENT_IGNORE), attributes, <pre> toggle, and invalid UTF-8 handling"
+status = "planned"
+core = true
+
+[[ability]]
+id = "highlighter.cli"
+upstream = "CliHighlighter ANSI escape sequences, custom escape map overrides, and trailing newline output"
+status = "planned"
+core = true
+
+[[ability]]
+id = "highlighter.custom"
+upstream = "Highlighter interface for custom syntax highlighters"
+status = "planned"
+core = false
+
+# ---------------------------------------------------------------------------
+# CLI script
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "cli.binary"
+upstream = "bin/sql-formatter PHP CLI script reading from argv or stdin"
+status = "diverged"
+core = false
+reason = "This library package does not install a standalone bin/sql-formatter PHP script; format queries via the library API or the Laravel adapter's sql:format console command."

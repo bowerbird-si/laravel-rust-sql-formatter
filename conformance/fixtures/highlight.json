@@ -1,0 +1,126 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "format_version": 1,
+        "php": "8.5.12",
+        "packages": {
+            "doctrine/sql-formatter": "1.5.4"
+        }
+    },
+    "group": "highlight",
+    "cases": [
+        {
+            "id": "hl-basic-html-default",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "SELECT  id,  'hello'  FROM  orders\nWHERE  total >= 100",
+                "highlighter": "html"
+            },
+            "out": {
+                "output": "<pre style=\"color: black; background-color: white;\"><span style=\"font-weight:bold;\">SELECT</span>  <span style=\"color: #333;\">id</span><span >,</span>  <span style=\"color: blue;\">'hello'</span>  <span style=\"font-weight:bold;\">FROM</span>  <span style=\"color: #333;\">orders</span>\n<span style=\"font-weight:bold;\">WHERE</span>  <span style=\"color: #333;\">total</span> <span >&gt;</span><span >=</span> <span style=\"color: green;\">100</span></pre>"
+            }
+        },
+        {
+            "id": "hl-basic-html-no-pre",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "test",
+                "highlighter": "html",
+                "use_pre": false
+            },
+            "out": {
+                "output": "<span style=\"color: #333;\">test</span>"
+            }
+        },
+        {
+            "id": "hl-basic-html-with-pre",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "test",
+                "highlighter": "html",
+                "use_pre": true
+            },
+            "out": {
+                "output": "<pre style=\"color: black; background-color: white;\"><span style=\"color: #333;\">test</span></pre>"
+            }
+        },
+        {
+            "id": "hl-html-xss-and-entities",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "SELECT '<script>alert(\"xss\")</script>', 'a & b', 'it''s fine', 'café © € — ± × ÷ ™ 🚀 日本語' FROM notes -- <b>comment</b>",
+                "highlighter": "html"
+            },
+            "out": {
+                "output": "<pre style=\"color: black; background-color: white;\"><span style=\"font-weight:bold;\">SELECT</span> <span style=\"color: blue;\">'&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;'</span><span >,</span> <span style=\"color: blue;\">'a &amp; b'</span><span >,</span> <span style=\"color: blue;\">'it''s fine'</span><span >,</span> <span style=\"color: blue;\">'caf&eacute; &copy; &euro; &mdash; &plusmn; &times; &divide; &trade; 🚀 日本語'</span> <span style=\"font-weight:bold;\">FROM</span> <span style=\"color: #333;\">notes</span> <span style=\"color: #aaa;\">-- &lt;b&gt;comment&lt;/b&gt;</span></pre>"
+            }
+        },
+        {
+            "id": "hl-html-binary-invalid-utf8",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql_hex": "53454c4543542022ed180e98a47a45b3bdd304b798bc5797222041532042494e415259",
+                "highlighter": "html",
+                "binary_output": true
+            },
+            "out": {
+                "output_hex": "3c707265207374796c653d22636f6c6f723a20626c61636b3b206261636b67726f756e642d636f6c6f723a2077686974653b223e3c7370616e207374796c653d22666f6e742d7765696768743a626f6c643b223e53454c4543543c2f7370616e3e203c7370616e207374796c653d22636f6c6f723a20626c75653b223e2671756f743b180e7a4504572671756f743b3c2f7370616e3e203c7370616e207374796c653d22666f6e742d7765696768743a626f6c643b223e41533c2f7370616e3e203c7370616e207374796c653d22666f6e742d7765696768743a626f6c643b223e42494e4152593c2f7370616e3e3c2f7072653e"
+            }
+        },
+        {
+            "id": "hl-html-parens-unwrapped",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "SELECT COUNT(*) FROM (SELECT 1) t",
+                "highlighter": "html"
+            },
+            "out": {
+                "output": "<pre style=\"color: black; background-color: white;\"><span style=\"font-weight:bold;\">SELECT</span> <span style=\"font-weight:bold;\">COUNT</span>(<span >*</span>) <span style=\"font-weight:bold;\">FROM</span> (<span style=\"font-weight:bold;\">SELECT</span> <span style=\"color: green;\">1</span>) <span style=\"color: #333;\">t</span></pre>"
+            }
+        },
+        {
+            "id": "hl-basic-cli-default",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "SELECT  id, `name`, 'val', 42, :param -- note\nFROM orders WHERE (id > 1)",
+                "highlighter": "cli"
+            },
+            "out": {
+                "output": "\u001b[37mSELECT\u001b[0m  id\u001b[0m,\u001b[0m \u001b[35;1m`name`\u001b[0m,\u001b[0m \u001b[34;1m'val'\u001b[0m,\u001b[0m \u001b[32;1m42\u001b[0m,\u001b[0m \u001b[36;1m:param\u001b[0m \u001b[30;1m-- note\u001b[0m\n\u001b[37mFROM\u001b[0m orders\u001b[0m \u001b[37mWHERE\u001b[0m (id\u001b[0m >\u001b[0m \u001b[32;1m1\u001b[0m)\n"
+            }
+        },
+        {
+            "id": "hl-basic-null-passthrough",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "  SELECT   1  \n  FROM  dual  ",
+                "highlighter": "null"
+            },
+            "out": {
+                "output": "  SELECT   1  \n  FROM  dual  "
+            }
+        },
+        {
+            "id": "hl-empty-html",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "",
+                "highlighter": "html"
+            },
+            "out": {
+                "output": "<pre style=\"color: black; background-color: white;\"></pre>"
+            }
+        },
+        {
+            "id": "hl-empty-cli",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "",
+                "highlighter": "cli"
+            },
+            "out": {
+                "output": "\n"
+            }
+        }
+    ]
+}

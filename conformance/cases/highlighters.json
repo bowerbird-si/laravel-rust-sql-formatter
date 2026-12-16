@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "id": "html-hl-token-all-types",
+      "fn": "highlighter.html",
+      "args": { "method": "highlight_token", "type": 5, "value": "SELECT" }
+    },
+    {
+      "id": "html-hl-token-whitespace-unwrapped",
+      "fn": "highlighter.html",
+      "args": { "method": "highlight_token", "type": 0, "value": "  \n" }
+    },
+    {
+      "id": "html-hl-token-paren-unwrapped",
+      "fn": "highlighter.html",
+      "args": { "method": "highlight_token", "type": 7, "value": "(" }
+    },
+    {
+      "id": "html-hl-token-boundary-non-paren-wrapped",
+      "fn": "highlighter.html",
+      "args": { "method": "highlight_token", "type": 7, "value": ">=" }
+    },
+    {
+      "id": "html-hl-attributes-whitespace-null",
+      "fn": "highlighter.html",
+      "args": { "method": "attributes", "type": 0 }
+    },
+    {
+      "id": "html-hl-attributes-variable-default",
+      "fn": "highlighter.html",
+      "args": { "method": "attributes", "type": 11 }
+    },
+    {
+      "id": "html-hl-attributes-custom-override",
+      "fn": "highlighter.html",
+      "args": {
+        "method": "attributes",
+        "type": 2,
+        "html_attributes": { "quote": "class=\"sql-str\"" }
+      }
+    },
+    {
+      "id": "html-hl-error",
+      "fn": "highlighter.html",
+      "args": { "method": "highlight_error", "value": ")" }
+    },
+    {
+      "id": "html-hl-error-message",
+      "fn": "highlighter.html",
+      "args": { "method": "highlight_error_message", "value": "WARNING: unclosed parentheses or section" }
+    },
+    {
+      "id": "html-hl-output-trims-and-wraps-pre",
+      "fn": "highlighter.html",
+      "args": { "method": "output", "value": "  SELECT 1  \n" }
+    },
+    {
+      "id": "html-hl-output-no-pre-trims",
+      "fn": "highlighter.html",
+      "args": { "method": "output", "value": "  SELECT 1  \n", "use_pre": false }
+    },
+    {
+      "id": "cli-hl-token-reserved",
+      "fn": "highlighter.cli",
+      "args": { "method": "highlight_token", "type": 5, "value": "SELECT" }
+    },
+    {
+      "id": "cli-hl-token-whitespace-unwrapped",
+      "fn": "highlighter.cli",
+      "args": { "method": "highlight_token", "type": 0, "value": "  " }
+    },
+    {
+      "id": "cli-hl-token-paren-unwrapped",
+      "fn": "highlighter.cli",
+      "args": { "method": "highlight_token", "type": 7, "value": ")" }
+    },
+    {
+      "id": "cli-hl-token-word-has-reset",
+      "fn": "highlighter.cli",
+      "args": { "method": "highlight_token", "type": 1, "value": "orders" }
+    },
+    {
+      "id": "cli-hl-error",
+      "fn": "highlighter.cli",
+      "args": { "method": "highlight_error", "value": ")" }
+    },
+    {
+      "id": "cli-hl-error-message",
+      "fn": "highlighter.cli",
+      "args": { "method": "highlight_error_message", "value": "WARNING: unclosed parentheses or section" }
+    },
+    {
+      "id": "cli-hl-output-appends-newline",
+      "fn": "highlighter.cli",
+      "args": { "method": "output", "value": "SELECT 1" }
+    },
+    {
+      "id": "null-hl-token",
+      "fn": "highlighter.null",
+      "args": { "method": "highlight_token", "type": 5, "value": "SELECT" }
+    },
+    {
+      "id": "null-hl-error",
+      "fn": "highlighter.null",
+      "args": { "method": "highlight_error", "value": ")" }
+    },
+    {
+      "id": "null-hl-error-message",
+      "fn": "highlighter.null",
+      "args": { "method": "highlight_error_message", "value": "WARNING: unclosed parentheses or section" }
+    },
+    {
+      "id": "null-hl-output",
+      "fn": "highlighter.null",
+      "args": { "method": "output", "value": "SELECT 1" }
+    }
+  ]
+}

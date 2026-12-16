@@ -1,0 +1,162 @@
+{
+  "cases": [
+    {
+      "id": "tok-empty",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "" }
+    },
+    {
+      "id": "tok-basic-select",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "select 1" }
+    },
+    {
+      "id": "tok-whitespace-variants",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT \t\n\r\f\u000b col_a" }
+    },
+    {
+      "id": "tok-line-comments-dash-and-hash",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "-- first comment\nSELECT 1 # second comment\nFROM orders" }
+    },
+    {
+      "id": "tok-postgres-hash-operators-not-comment",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT payload #> '{a}', payload #>> '{a,b}', vec_a <#> vec_b FROM events" }
+    },
+    {
+      "id": "tok-block-comment-closed-and-multiline",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT /* line 1\n * line 2 */ 1" }
+    },
+    {
+      "id": "tok-block-comment-unclosed",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "/* unclosed comment..." }
+    },
+    {
+      "id": "tok-star-slash-not-block-comment",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "*/" }
+    },
+    {
+      "id": "tok-quotes-single-and-double-escapes",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT 'it''s \\'quoted\\'', \"say \\\"hi\\\" and \"\"bye\"\"\"" }
+    },
+    {
+      "id": "tok-quote-unclosed-single",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "'unclosed string..." }
+    },
+    {
+      "id": "tok-quote-unclosed-double",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT \"no closing quote" }
+    },
+    {
+      "id": "tok-quote-trailing-backslash",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT 'trailing\\" }
+    },
+    {
+      "id": "tok-backtick-and-brackets-escaped",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT `col``name`, [sqlserver], [escap[e]]d style] FROM `tbl`" }
+    },
+    {
+      "id": "tok-backtick-unclosed",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT `unclosed" }
+    },
+    {
+      "id": "tok-bracket-unclosed",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT [unclosed" }
+    },
+    {
+      "id": "tok-variables-all-forms",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT @var_1, @tbl.col$x, @\"quoted var\", @`bt var`, @[br var], :pdo_param, :'sq_var'" }
+    },
+    {
+      "id": "tok-lone-at-and-colon-and-cast",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT @ and 1::text, a :" }
+    },
+    {
+      "id": "tok-numbers-decimal-hex-binary",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT 0, 42, 3.14159, 0x1A, 0b101, 123abc, 1.2.3" }
+    },
+    {
+      "id": "tok-boundaries-and-tilde",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT a~b, c ~* '\\w+', x::int, p != q, r <= s, m % n" }
+    },
+    {
+      "id": "tok-keywords-dot-prefix-suppression",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT t.select, t.from, t.and, t.end, t.count(*) FROM t" }
+    },
+    {
+      "id": "tok-character-set-lookbehind",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "CREATE TABLE t (c VARCHAR(20)) DEFAULT CHARACTER SET utf8mb4; CHARACTER  SET utf8mb4; SET x = 1" }
+    },
+    {
+      "id": "tok-multiword-keywords-extra-whitespace",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT a FROM b LEFT\n\tOUTER   JOIN c ON b.id = c.id GROUP\nBY a ORDER  BY a UNION\tALL SELECT a FROM d" }
+    },
+    {
+      "id": "tok-functions-require-open-paren",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT count, count(*), count (*), MAX(amount), coalesce(a, b) FROM orders" }
+    },
+    {
+      "id": "tok-unicode-identifiers-and-strings",
+      "fn": "tokenizer.tokenize",
+      "args": { "sql": "SELECT café, 'über €100' FROM résumé" }
+    },
+    {
+      "id": "token-methods-extra-whitespace-true",
+      "fn": "token.methods",
+      "args": {
+        "type": 6,
+        "value": "LEFT\nOUTER\tJOIN",
+        "check_types": [4, 6],
+        "with_value": "LEFT OUTER JOIN"
+      }
+    },
+    {
+      "id": "token-methods-extra-whitespace-false",
+      "fn": "token.methods",
+      "args": {
+        "type": 5,
+        "value": "SELECT",
+        "check_types": [1, 4],
+        "with_value": "select"
+      }
+    },
+    {
+      "id": "cursor-navigation-next-prev-subcursor",
+      "fn": "cursor.navigation",
+      "args": {
+        "sql": "SELECT a, 1 FROM orders",
+        "ops": [
+          { "op": "next", "except": 0 },
+          { "op": "sub_next" },
+          { "op": "sub_next", "except": 0 },
+          { "op": "next", "except": 0 },
+          { "op": "sub_previous", "except": 0 },
+          { "op": "next", "except": 0 },
+          { "op": "previous", "except": 0 },
+          { "op": "previous", "except": 0 },
+          { "op": "previous", "except": 0 }
+        ]
+      }
+    }
+  ]
+}

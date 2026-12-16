@@ -1,0 +1,93 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "format_version": 1,
+        "php": "8.5.12",
+        "packages": {
+            "doctrine/sql-formatter": "1.5.4"
+        }
+    },
+    "group": "compress",
+    "cases": [
+        {
+            "id": "cmp-empty",
+            "fn": "formatter.compress",
+            "args": {
+                "sql": ""
+            },
+            "out": {
+                "output": ""
+            }
+        },
+        {
+            "id": "cmp-whitespace-only",
+            "fn": "formatter.compress",
+            "args": {
+                "sql": "   \t\n\r  "
+            },
+            "out": {
+                "output": ""
+            }
+        },
+        {
+            "id": "cmp-strip-all-comment-styles",
+            "fn": "formatter.compress",
+            "args": {
+                "sql": "-- leading comment\n    SELECT\n    /* multi-line\n       block comment */\n    id # hash comment\n    AS temp, created_at FROM orders;  "
+            },
+            "out": {
+                "output": "SELECT id AS temp, created_at FROM orders;"
+            }
+        },
+        {
+            "id": "cmp-collapse-multiword-reserved",
+            "fn": "formatter.compress",
+            "args": {
+                "sql": "SELECT a FROM b LEFT\n\tOUTER   JOIN c ON b.id = c.id GROUP\n  BY a ORDER\t\tBY a UNION\n   ALL SELECT a FROM d"
+            },
+            "out": {
+                "output": "SELECT a FROM b LEFT OUTER JOIN c ON b.id = c.id GROUP BY a ORDER BY a UNION ALL SELECT a FROM d"
+            }
+        },
+        {
+            "id": "cmp-preserve-quotes-and-comment-like-strings",
+            "fn": "formatter.compress",
+            "args": {
+                "sql": "SELECT  'keep   spaces  -- not comment  /* nor this */',  `col   name`  FROM  notes"
+            },
+            "out": {
+                "output": "SELECT 'keep   spaces  -- not comment  /* nor this */', `col   name` FROM notes"
+            }
+        },
+        {
+            "id": "cmp-postgres-hash-operators-preserved",
+            "fn": "formatter.compress",
+            "args": {
+                "sql": "SELECT  payload #> '{a}',  payload #>> '{a,b}',  v1 <#> v2  FROM  events"
+            },
+            "out": {
+                "output": "SELECT payload #> '{a}', payload #>> '{a,b}', v1 <#> v2 FROM events"
+            }
+        },
+        {
+            "id": "cmp-unclosed-block-comment-stripped",
+            "fn": "formatter.compress",
+            "args": {
+                "sql": "SELECT 1 /* trailing unclosed comment"
+            },
+            "out": {
+                "output": "SELECT 1"
+            }
+        },
+        {
+            "id": "cmp-comments-only",
+            "fn": "formatter.compress",
+            "args": {
+                "sql": "-- only a comment\n/* and another */"
+            },
+            "out": {
+                "output": ""
+            }
+        }
+    ]
+}
