@@ -1,0 +1,1 @@
+SELECT id, name FROM orders WHERE status = 'paid' AND total >= 100 ORDER BY id DESC;

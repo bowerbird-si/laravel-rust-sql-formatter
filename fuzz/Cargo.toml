@@ -1,0 +1,19 @@
+[package]
+name = "laravel-rust-sql-formatter-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+laravel-rust-sql-formatter-core = { path = "../crates/laravel-rust-sql-formatter-core" }
+
+[[bin]]
+name = "format_sql"
+path = "fuzz_targets/format_sql.rs"
+test = false
+doc = false
+bench = false

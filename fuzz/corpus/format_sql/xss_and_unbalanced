@@ -1,0 +1,1 @@
+SELECT '<script>alert("x&y")</script>', 'café © €' FROM notes WHERE (a = 1 )) AND ((( b = 2

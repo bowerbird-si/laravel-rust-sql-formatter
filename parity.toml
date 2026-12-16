@@ -27,7 +27,7 @@ count = 104
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-16
 
 # ---------------------------------------------------------------------------
@@ -37,50 +37,101 @@ verified = 2026-12-16
 [[ability]]
 id = "tokenizer.whitespace_and_words"
 upstream = "Tokenizer::tokenize() whitespace and identifier words"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::tokenizer_conformance_matches_php_fixtures",
+  "conformance/fixtures/tokenizer.json#tok-empty",
+  "conformance/fixtures/tokenizer.json#tok-basic-select",
+  "conformance/fixtures/tokenizer.json#tok-whitespace-variants",
+  "conformance/fixtures/tokenizer.json#tok-unicode-identifiers-and-strings",
+]
 
 [[ability]]
 id = "tokenizer.comments"
 upstream = "Tokenizer::tokenize() line comments (--, # excluding #>, #>>, <#>) and block comments (/* ... */)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::tokenizer_conformance_matches_php_fixtures",
+  "conformance/fixtures/tokenizer.json#tok-line-comments-dash-and-hash",
+  "conformance/fixtures/tokenizer.json#tok-postgres-hash-operators-not-comment",
+  "conformance/fixtures/tokenizer.json#tok-block-comment-closed-and-multiline",
+  "conformance/fixtures/tokenizer.json#tok-block-comment-unclosed",
+  "conformance/fixtures/tokenizer.json#tok-star-slash-not-block-comment",
+]
 
 [[ability]]
 id = "tokenizer.quotes"
 upstream = "Tokenizer::tokenize() single, double, backtick, and SQL Server bracket quotes with escapes"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::tokenizer_conformance_matches_php_fixtures",
+  "conformance/fixtures/tokenizer.json#tok-quotes-single-and-double-escapes",
+  "conformance/fixtures/tokenizer.json#tok-quote-unclosed-single",
+  "conformance/fixtures/tokenizer.json#tok-quote-unclosed-double",
+  "conformance/fixtures/tokenizer.json#tok-quote-trailing-backslash",
+  "conformance/fixtures/tokenizer.json#tok-backtick-and-brackets-escaped",
+  "conformance/fixtures/tokenizer.json#tok-backtick-unclosed",
+  "conformance/fixtures/tokenizer.json#tok-bracket-unclosed",
+]
 
 [[ability]]
 id = "tokenizer.variables"
 upstream = "Tokenizer::tokenize() @ and : variables with unquoted, quoted, backtick, and bracket names"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::tokenizer_conformance_matches_php_fixtures",
+  "conformance/fixtures/tokenizer.json#tok-variables-all-forms",
+  "conformance/fixtures/tokenizer.json#tok-lone-at-and-colon-and-cast",
+]
 
 [[ability]]
 id = "tokenizer.numbers_and_boundaries"
 upstream = "Tokenizer::tokenize() decimal numbers and punctuation boundaries (::, ~*, operators)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::tokenizer_conformance_matches_php_fixtures",
+  "conformance/fixtures/tokenizer.json#tok-numbers-decimal-hex-binary",
+  "conformance/fixtures/tokenizer.json#tok-boundaries-and-tilde",
+]
 
 [[ability]]
 id = "tokenizer.keywords_and_functions"
 upstream = "Tokenizer::tokenize() reserved, top-level, newline keywords, multi-word keywords, dot-prefix and CHARACTER SET lookbehinds, and SQL functions"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::tokenizer_conformance_matches_php_fixtures",
+  "conformance/fixtures/tokenizer.json#tok-keywords-dot-prefix-suppression",
+  "conformance/fixtures/tokenizer.json#tok-character-set-lookbehind",
+  "conformance/fixtures/tokenizer.json#tok-multiword-keywords-extra-whitespace",
+  "conformance/fixtures/tokenizer.json#tok-functions-require-open-paren",
+]
 
 [[ability]]
 id = "token.methods"
 upstream = "Token::value(), type(), isOfType(), hasExtraWhitespace(), withValue()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::token_methods_match_php_fixtures",
+  "conformance/fixtures/tokenizer.json#token-methods-extra-whitespace-true",
+  "conformance/fixtures/tokenizer.json#token-methods-extra-whitespace-false",
+]
 
 [[ability]]
 id = "cursor.navigation"
 upstream = "Cursor::next(), previous(), subCursor(), and token-type skipping"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::cursor_navigation_matches_php_fixtures",
+  "conformance/fixtures/tokenizer.json#cursor-navigation-next-prev-subcursor",
+]
 
 # ---------------------------------------------------------------------------
 # SqlFormatter
@@ -89,38 +140,103 @@ core = false
 [[ability]]
 id = "formatter.format_basic"
 upstream = "SqlFormatter::format($string, $indentString = '  ') pretty-printing and custom indentation"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::format_conformance_matches_php_fixtures",
+  "conformance/fixtures/format.json#fmt-empty-null",
+  "conformance/fixtures/format.json#fmt-select-join-group-having-order-null",
+  "conformance/fixtures/format.json#fmt-custom-indent-four-spaces",
+  "conformance/fixtures/format.json#fmt-custom-indent-tab",
+  "conformance/fixtures/format.json#fmt-tab-in-literal-replaced-by-indent",
+  "conformance/fixtures/format.json#fmt-update-with-subquery",
+  "conformance/fixtures/format.json#fmt-union-all",
+]
 
 [[ability]]
 id = "formatter.format_parentheses"
 upstream = "SqlFormatter::format() inline vs block parentheses, wrapping, and unmatched parenthesis errors"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::format_conformance_matches_php_fixtures",
+  "crates/laravel-rust-sql-formatter-core/tests/security.rs::linear_time_large_concat_matches_upstream",
+  "conformance/fixtures/format.json#fmt-create-table-and-inline-parens",
+  "conformance/fixtures/format.json#fmt-inline-parens-long-comma-wrap",
+  "conformance/fixtures/format.json#fmt-unbalanced-parens-null",
+  "conformance/fixtures/format.json#fmt-unbalanced-parens-html",
+  "conformance/fixtures/format.json#fmt-unbalanced-parens-cli",
+  "conformance/fixtures/format.json#fmt-over-250-tokens-in-parens-forces-block",
+]
 
 [[ability]]
 id = "formatter.format_blocks_and_clauses"
 upstream = "SqlFormatter::format() CASE/WHEN/THEN/ELSE/END, BEGIN/END, LOOP/END LOOP, LIMIT, CTE WITH, window clauses, and semicolons"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::format_conformance_matches_php_fixtures",
+  "conformance/fixtures/format.json#fmt-alter-table-add-modify-change-drop",
+  "conformance/fixtures/format.json#fmt-limit-clauses-and-in-list",
+  "conformance/fixtures/format.json#fmt-cte-recursive-with",
+  "conformance/fixtures/format.json#fmt-window-functions-and-clauses",
+  "conformance/fixtures/format.json#fmt-semicolon-resets-special-indent-and-begin-end",
+  "conformance/fixtures/format.json#fmt-nested-case-when-then-else-end",
+  "conformance/fixtures/format.json#fmt-offset-fetch-clauses",
+  "conformance/fixtures/format.json#fmt-begin-try-catch-and-loop",
+  "conformance/fixtures/format.json#fmt-default-character-set",
+]
 
 [[ability]]
 id = "formatter.format_spacing_and_comments"
 upstream = "SqlFormatter::format() negative numbers, adjacent boundaries, punctuation spacing, multi-word keyword collapsing, and comments"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::format_conformance_matches_php_fixtures",
+  "conformance/fixtures/format.json#fmt-comments-line-and-block-null",
+  "conformance/fixtures/format.json#fmt-comments-line-and-block-html",
+  "conformance/fixtures/format.json#fmt-trailing-line-comment",
+  "conformance/fixtures/format.json#fmt-negative-numbers-contexts",
+  "conformance/fixtures/format.json#fmt-variables-and-unclosed-quote",
+  "conformance/fixtures/format.json#fmt-multiline-left-outer-join-null",
+  "conformance/fixtures/format.json#fmt-multiline-left-outer-join-html",
+  "conformance/fixtures/format.json#fmt-postgres-operators-and-cast",
+  "conformance/fixtures/format.json#fmt-straight-join-and-dot-keywords",
+]
 
 [[ability]]
 id = "formatter.highlight"
 upstream = "SqlFormatter::highlight($string) preserving original whitespace"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::highlight_conformance_matches_php_fixtures",
+  "conformance/fixtures/highlight.json#hl-basic-html-default",
+  "conformance/fixtures/highlight.json#hl-basic-html-no-pre",
+  "conformance/fixtures/highlight.json#hl-basic-html-with-pre",
+  "conformance/fixtures/highlight.json#hl-basic-cli-default",
+  "conformance/fixtures/highlight.json#hl-basic-null-passthrough",
+  "conformance/fixtures/highlight.json#hl-empty-html",
+  "conformance/fixtures/highlight.json#hl-empty-cli",
+]
 
 [[ability]]
 id = "formatter.compress"
 upstream = "SqlFormatter::compress($string) stripping comments and collapsing whitespace"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::compress_conformance_matches_php_fixtures",
+  "conformance/fixtures/compress.json#cmp-empty",
+  "conformance/fixtures/compress.json#cmp-whitespace-only",
+  "conformance/fixtures/compress.json#cmp-strip-all-comment-styles",
+  "conformance/fixtures/compress.json#cmp-collapse-multiword-reserved",
+  "conformance/fixtures/compress.json#cmp-preserve-quotes-and-comment-like-strings",
+  "conformance/fixtures/compress.json#cmp-postgres-hash-operators-preserved",
+  "conformance/fixtures/compress.json#cmp-unclosed-block-comment-stripped",
+  "conformance/fixtures/compress.json#cmp-comments-only",
+]
 
 [[ability]]
 id = "formatter.default_highlighter"
@@ -136,26 +252,57 @@ reason = "Rust has no PHP_SAPI runtime switch; callers select NullHighlighter, H
 [[ability]]
 id = "highlighter.null"
 upstream = "NullHighlighter plain-text formatting and error messages"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::highlighters_conformance_matches_php_fixtures",
+  "conformance/fixtures/highlighters.json#null-hl-token",
+  "conformance/fixtures/highlighters.json#null-hl-error",
+  "conformance/fixtures/highlighters.json#null-hl-error-message",
+  "conformance/fixtures/highlighters.json#null-hl-output",
+]
 
 [[ability]]
 id = "highlighter.html"
 upstream = "HtmlHighlighter HTML4 entity escaping (ENT_COMPAT | ENT_IGNORE), attributes, <pre> toggle, and invalid UTF-8 handling"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::highlighters_conformance_matches_php_fixtures",
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::highlight_conformance_matches_php_fixtures",
+  "crates/laravel-rust-sql-formatter-core/tests/security.rs::html_highlighter_escapes_xss_and_invalid_utf8",
+  "conformance/fixtures/highlight.json#hl-html-xss-and-entities",
+  "conformance/fixtures/highlight.json#hl-html-binary-invalid-utf8",
+  "conformance/fixtures/highlight.json#hl-html-parens-unwrapped",
+  "conformance/fixtures/format.json#fmt-html-no-pre-and-custom-attributes",
+  "conformance/fixtures/highlighters.json#html-hl-token-all-types",
+  "conformance/fixtures/highlighters.json#html-hl-attributes-custom-override",
+  "conformance/fixtures/highlighters.json#html-hl-error",
+  "conformance/fixtures/highlighters.json#html-hl-output-trims-and-wraps-pre",
+]
 
 [[ability]]
 id = "highlighter.cli"
 upstream = "CliHighlighter ANSI escape sequences, custom escape map overrides, and trailing newline output"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::highlighters_conformance_matches_php_fixtures",
+  "conformance/fixtures/format.json#fmt-cli-custom-escape-sequences",
+  "conformance/fixtures/highlighters.json#cli-hl-token-reserved",
+  "conformance/fixtures/highlighters.json#cli-hl-token-word-has-reset",
+  "conformance/fixtures/highlighters.json#cli-hl-error",
+  "conformance/fixtures/highlighters.json#cli-hl-output-appends-newline",
+]
 
 [[ability]]
 id = "highlighter.custom"
 upstream = "Highlighter interface for custom syntax highlighters"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::custom_highlighter_trait_works",
+]
 
 # ---------------------------------------------------------------------------
 # CLI script
