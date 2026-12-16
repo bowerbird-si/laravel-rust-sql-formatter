@@ -1,0 +1,75 @@
+tagline = "Rust port of doctrine/sql-formatter: SQL tokenizer, pretty-printer, compressor, and HTML/ANSI highlighters."
+lead = "Tokenizes, formats, compresses, and syntax-highlights SQL queries with byte-identical doctrine/sql-formatter 1.5.4 parity. Uses a zero-dependency linear-time byte scanner, matches PHP HTML 4.01 entity escaping, and includes a Laravel for Rust adapter for bounded query logging and the sql:format console command. Verified against 104 PHP-generated fixtures."
+install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-sql-formatter laravel-rust-sql-formatter"
+
+[[feature]]
+title = "Linear-time SQL tokenizer"
+text = "Hand-written byte scanner with zero runtime dependencies and no regex backtracking, covering comments, quotes, brackets, variables, PostgreSQL operators, and SQL functions."
+
+[[feature]]
+title = "Byte-identical pretty-printing"
+text = "Matches doctrine/sql-formatter 1.5.4 across inline and block parentheses, CASE/BEGIN/LOOP blocks, CTEs, window clauses, LIMIT commas, negative numbers, and custom indentation."
+
+[[feature]]
+title = "HTML 4.01 and ANSI CLI highlighters"
+text = "Ships HtmlHighlighter with exact 252-entry HTML 4.01 entity escaping and invalid UTF-8 stripping, CliHighlighter with customizable ANSI sequences, NullHighlighter, and a Highlighter trait."
+
+[[feature]]
+title = "Comment stripping and compression"
+text = "Removes --, #, and /* ... */ comments while preserving PostgreSQL #>, #>>, and <#> operators, quoted strings, and single-space multi-word keywords."
+
+[[feature]]
+title = "Laravel 0.3 adapter and sql:format command"
+text = "Register SqlFormatterServiceProvider for typed SQL_FORMATTER_* config, bounded query-log formatting via SqlFormatterService, and the sql:format console command."
+
+[[feature]]
+title = "104 PHP parity fixtures and fuzz target"
+text = "Every tokenizer rule, formatting branch, highlighter mode, and compression edge case is tested against pinned PHP 8.5 fixtures and a libFuzzer target."
+
+[[example]]
+title = "Format and compress SQL"
+text = "Pretty-print a query with plain text or strip comments and whitespace for compact logs."
+lang = "rust"
+code = """
+use laravel_rust_sql_formatter::SqlFormatter;
+
+fn format_and_compress() -> (String, String) {
+    let sql = "SELECT /* recent */ id, total FROM orders WHERE paid = 1 ORDER BY id DESC";
+    let formatted = SqlFormatter::plain().format(sql);
+    let compact = SqlFormatter::plain().compress(sql);
+    (formatted, compact)
+}
+"""
+
+[[example]]
+title = "Highlight SQL as HTML with custom CSS classes"
+text = "Replace default inline styles with CSS classes and omit the wrapping <pre> element."
+lang = "rust"
+code = """
+use laravel_rust_sql_formatter::{HighlightKey, HtmlHighlighter, SqlFormatter};
+
+fn render_sql_html(sql: &str) -> String {
+    let highlighter = HtmlHighlighter::new()
+        .with_use_pre(false)
+        .with_attribute(HighlightKey::Reserved, r#"class="sql-kw""#)
+        .with_attribute(HighlightKey::Quote, r#"class="sql-str""#);
+    SqlFormatter::new(highlighter).format(sql)
+}
+"""
+
+[[example]]
+title = "Register SqlFormatterServiceProvider in Laravel"
+text = "Discover SQL_FORMATTER_* settings, bind SqlFormatterService, and add the sql:format command."
+lang = "rust"
+code = """
+use laravel::Application;
+use laravel_rust_sql_formatter::SqlFormatterServiceProvider;
+
+fn create_app() -> Application {
+    Application::configure()
+        .with_providers(|providers| {
+            providers.add(SqlFormatterServiceProvider::new());
+        })
+        .create()
+}
+"""
