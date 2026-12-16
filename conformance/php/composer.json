@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-sql-formatter-conformance",
+    "description": "The PHP oracle for laravel-rust-sql-formatter's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "doctrine/sql-formatter": "1.5.4"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
