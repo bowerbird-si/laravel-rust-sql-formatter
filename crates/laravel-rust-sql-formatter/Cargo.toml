@@ -3,8 +3,8 @@ name = "laravel-rust-sql-formatter"
 description = "Rust port of doctrine/sql-formatter: SQL tokenizer, pretty-printer, compressor, and HTML/ANSI syntax highlighters. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-sql-formatter"
 readme = "README.md"
-keywords = ["laravel", "sql-formatter", "doctrine"]
-categories = ["web-programming"]
+keywords = ["laravel", "sql", "formatter", "doctrine", "highlighter"]
+categories = ["database", "text-processing", "web-programming"]
 include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true
 edition.workspace = true
@@ -15,6 +15,12 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+laravel-rust.workspace = true
+laravel-rust-sql-formatter-core = { version = "0.1.0", path = "../laravel-rust-sql-formatter-core" }
+thiserror.workspace = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints]
 workspace = true

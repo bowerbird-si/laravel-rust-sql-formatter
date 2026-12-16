@@ -56,12 +56,12 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-sql-formatter/blob/
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-sql-formatter` | none | — | — | 1.99 |
+| `laravel-rust-sql-formatter` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
 | `laravel-rust-sql-formatter-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-13 tests · 104 PHP fixtures · 1 fuzz target (counted by `kit readme`)
+19 tests · 104 PHP fixtures · 1 fuzz target (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
