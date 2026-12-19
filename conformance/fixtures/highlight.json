@@ -143,6 +143,40 @@
             "out": {
                 "output": "\u001b[37mSELECT\u001b[0m \u001b[34;1m'a'\n\u001b[0m\n"
             }
+        },
+        {
+            "id": "hl-html-truncated-and-invalid-multibyte-sequences",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql_hex": "53454c4543542027e697272c2027f09f98272c2027c3272c2027e697a5e6272c2027eda080272c2027f4908080272c2027c080272c2027f888808080272c20273cebfcbfc3a4263e27",
+                "highlighter": "html",
+                "binary_output": true
+            },
+            "out": {
+                "output_hex": "3c707265207374796c653d22636f6c6f723a20626c61636b3b206261636b67726f756e642d636f6c6f723a2077686974653b223e3c7370616e207374796c653d22666f6e742d7765696768743a626f6c643b223e53454c4543543c2f7370616e3e203c7370616e207374796c653d22636f6c6f723a20626c75653b223e27273c2f7370616e3e3c7370616e203e2c3c2f7370616e3e203c7370616e207374796c653d22636f6c6f723a20626c75653b223e27273c2f7370616e3e3c7370616e203e2c3c2f7370616e3e203c7370616e207374796c653d22636f6c6f723a20626c75653b223e27273c2f7370616e3e3c7370616e203e2c3c2f7370616e3e203c7370616e207374796c653d22636f6c6f723a20626c75653b223e27e697a5273c2f7370616e3e3c7370616e203e2c3c2f7370616e3e203c7370616e207374796c653d22636f6c6f723a20626c75653b223e27273c2f7370616e3e3c7370616e203e2c3c2f7370616e3e203c7370616e207374796c653d22636f6c6f723a20626c75653b223e27273c2f7370616e3e3c7370616e203e2c3c2f7370616e3e203c7370616e207374796c653d22636f6c6f723a20626c75653b223e27273c2f7370616e3e3c7370616e203e2c3c2f7370616e3e203c7370616e207374796c653d22636f6c6f723a20626c75653b223e27273c2f7370616e3e3c7370616e203e2c3c2f7370616e3e203c7370616e207374796c653d22636f6c6f723a20626c75653b223e27266c743b2661756d6c3b26616d703b2667743b273c2f7370616e3e3c2f7072653e"
+            }
+        },
+        {
+            "id": "hl-html-trims-nul",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "\u0000SELECT 1\u0000",
+                "highlighter": "html"
+            },
+            "out": {
+                "output": "<pre style=\"color: black; background-color: white;\"><span style=\"color: #333;\">\u0000SELECT</span> <span style=\"color: #333;\">1\u0000</span></pre>"
+            }
+        },
+        {
+            "id": "hl-html-latin1-entities",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "SELECT ' ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ' FROM t",
+                "highlighter": "html"
+            },
+            "out": {
+                "output": "<pre style=\"color: black; background-color: white;\"><span style=\"font-weight:bold;\">SELECT</span> <span style=\"color: blue;\">'&nbsp;&iexcl;&cent;&pound;&curren;&yen;&brvbar;&sect;&uml;&copy;&ordf;&laquo;&not;&shy;&reg;&macr;&deg;&plusmn;&sup2;&sup3;&acute;&micro;&para;&middot;&cedil;&sup1;&ordm;&raquo;&frac14;&frac12;&frac34;&iquest;&Agrave;&Aacute;&Acirc;&Atilde;&Auml;&Aring;&AElig;&Ccedil;&Egrave;&Eacute;&Ecirc;&Euml;&Igrave;&Iacute;&Icirc;&Iuml;&ETH;&Ntilde;&Ograve;&Oacute;&Ocirc;&Otilde;&Ouml;&times;&Oslash;&Ugrave;&Uacute;&Ucirc;&Uuml;&Yacute;&THORN;&szlig;&agrave;&aacute;&acirc;&atilde;&auml;&aring;&aelig;&ccedil;&egrave;&eacute;&ecirc;&euml;&igrave;&iacute;&icirc;&iuml;&eth;&ntilde;&ograve;&oacute;&ocirc;&otilde;&ouml;&divide;&oslash;&ugrave;&uacute;&ucirc;&uuml;&yacute;&thorn;&yuml;'</span> <span style=\"font-weight:bold;\">FROM</span> <span style=\"color: #333;\">t</span></pre>"
+            }
         }
     ]
 }

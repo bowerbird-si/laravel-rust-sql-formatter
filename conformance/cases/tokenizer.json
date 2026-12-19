@@ -255,6 +255,32 @@
       "args": {
         "sql": "SELECT * FROM a LEFT JOINX, b LEFT OUTER JOINX, c RIGHT JOINX, d INNER JOINX, e OUTER JOINX"
       }
+    },
+    {
+      "id": "tok-character-set-after-leading-whitespace",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": " CHARACTER SET utf8mb4;\nCHARACTER SET utf8;\n\tCHARACTER SET utf8;\nx CHARACTER SET utf8;\nt.CHARACTER SET utf8;\nCHARACTER  SET utf8;\nCHARACTER\nSET utf8"
+      }
+    },
+    {
+      "id": "tok-long-word-longer-than-keyword-buffer",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1, countaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(1), ALTERaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaatable FROM t"
+      }
+    },
+    {
+      "id": "token-methods-tab-only-whitespace",
+      "fn": "token.methods",
+      "args": { "type": 5, "value": "ORDER\tBY", "check_types": [5], "with_value": "ORDER BY" }
+    },
+    {
+      "id": "tok-variable-starting-with-dot-or-dollar",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT @.x, @$.y, :., @$, @., @..x, :$ FROM t"
+      }
     }
   ]
 }

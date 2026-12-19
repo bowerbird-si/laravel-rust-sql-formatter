@@ -3215,6 +3215,526 @@
                     }
                 ]
             }
+        },
+        {
+            "id": "tok-character-set-after-leading-whitespace",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": " CHARACTER SET utf8mb4;\nCHARACTER SET utf8;\n\tCHARACTER SET utf8;\nx CHARACTER SET utf8;\nt.CHARACTER SET utf8;\nCHARACTER  SET utf8;\nCHARACTER\nSET utf8"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "CHARACTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "SET"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "utf8mb4"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ";"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": "\n"
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "CHARACTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "SET"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "utf8"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ";"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": "\n\t"
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "CHARACTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "SET"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "utf8"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ";"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": "\n"
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "x"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "CHARACTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "SET"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "utf8"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ";"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": "\n"
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "t"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": "."
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "CHARACTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SET"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "utf8"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ";"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": "\n"
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "CHARACTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": "  "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SET"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "utf8"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ";"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": "\n"
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "CHARACTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": "\n"
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "SET"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "utf8"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-long-word-longer-than-keyword-buffer",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1, countaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(1), ALTERaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaatable FROM t"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "countaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": "("
+                    },
+                    {
+                        "type": 10,
+                        "type_name": "number",
+                        "value": "1"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ")"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "ALTERaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaatable"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "FROM"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "t"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "token-methods-tab-only-whitespace",
+            "fn": "token.methods",
+            "args": {
+                "type": 5,
+                "value": "ORDER\tBY",
+                "check_types": [
+                    5
+                ],
+                "with_value": "ORDER BY"
+            },
+            "out": {
+                "type": 5,
+                "value": "ORDER\tBY",
+                "is_of_type": true,
+                "has_extra_whitespace": true,
+                "with_value": {
+                    "type": 5,
+                    "value": "ORDER BY"
+                }
+            }
+        },
+        {
+            "id": "tok-variable-starting-with-dot-or-dollar",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT @.x, @$.y, :., @$, @., @..x, :$ FROM t"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 11,
+                        "type_name": "variable",
+                        "value": "@.x"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 11,
+                        "type_name": "variable",
+                        "value": "@$.y"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 11,
+                        "type_name": "variable",
+                        "value": ":."
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 11,
+                        "type_name": "variable",
+                        "value": "@$"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 11,
+                        "type_name": "variable",
+                        "value": "@."
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 11,
+                        "type_name": "variable",
+                        "value": "@..x"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 11,
+                        "type_name": "variable",
+                        "value": ":$"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "FROM"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "t"
+                    }
+                ]
+            }
         }
     ]
 }

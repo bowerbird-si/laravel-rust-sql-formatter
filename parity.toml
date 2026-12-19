@@ -24,7 +24,7 @@ outputs = ["conformance/fixtures"]
 hand_maintained = ["conformance/fixtures/differences.json"]
 
 [fixtures]
-count = 129
+count = 141
 source = "self"
 
 [parity]
@@ -96,6 +96,7 @@ tests = [
   "conformance/fixtures/tokenizer.json#tok-variables-all-forms",
   "conformance/fixtures/tokenizer.json#tok-lone-at-and-colon-and-cast",
   "conformance/cases/tokenizer.json#tok-variable-quoted-name-close-before-final-newline",
+  "conformance/cases/tokenizer.json#tok-variable-starting-with-dot-or-dollar",
 ]
 
 [[ability]]
@@ -125,6 +126,8 @@ tests = [
   "conformance/cases/tokenizer.json#tok-two-word-keyword-second-word-not-delimited",
   "conformance/cases/tokenizer.json#tok-two-word-keyword-head-without-second-word",
   "conformance/cases/tokenizer.json#tok-join-keyword-second-word-not-delimited",
+  "conformance/cases/tokenizer.json#tok-character-set-after-leading-whitespace",
+  "conformance/cases/tokenizer.json#tok-long-word-longer-than-keyword-buffer",
 ]
 
 [[ability]]
@@ -136,6 +139,7 @@ tests = [
   "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::token_methods_match_php_fixtures",
   "conformance/fixtures/tokenizer.json#token-methods-extra-whitespace-true",
   "conformance/fixtures/tokenizer.json#token-methods-extra-whitespace-false",
+  "conformance/cases/tokenizer.json#token-methods-tab-only-whitespace",
 ]
 
 [[ability]]
@@ -184,6 +188,9 @@ tests = [
   "conformance/fixtures/format.json#fmt-unbalanced-parens-html",
   "conformance/fixtures/format.json#fmt-unbalanced-parens-cli",
   "conformance/fixtures/format.json#fmt-over-250-tokens-in-parens-forces-block",
+  "conformance/cases/format.json#fmt-inline-parens-comma-wrap-at-thirty-bytes",
+  "conformance/cases/format.json#fmt-inline-parens-length-thirty-one",
+  "conformance/cases/format.json#fmt-inline-parens-two-hundred-fifty-tokens",
 ]
 
 [[ability]]
@@ -222,6 +229,8 @@ tests = [
   "conformance/fixtures/format.json#fmt-straight-join-and-dot-keywords",
   "conformance/cases/format.json#fmt-two-word-keyword-second-word-not-delimited",
   "conformance/cases/format.json#fmt-number-gives-up-fraction-html",
+  "conformance/cases/format.json#fmt-keyword-with-tab-whitespace",
+  "conformance/cases/format.json#fmt-trim-strips-nul",
 ]
 
 [[ability]]
@@ -240,6 +249,9 @@ tests = [
   "conformance/fixtures/highlight.json#hl-empty-cli",
   "conformance/cases/highlight.json#hl-html-quote-close-before-final-newline",
   "conformance/cases/highlight.json#hl-cli-quote-close-before-final-newline",
+  "conformance/cases/highlight.json#hl-html-truncated-and-invalid-multibyte-sequences",
+  "conformance/cases/highlight.json#hl-html-trims-nul",
+  "conformance/cases/highlight.json#hl-html-latin1-entities",
 ]
 
 [[ability]]
