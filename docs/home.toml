@@ -1,5 +1,5 @@
 tagline = "Rust port of doctrine/sql-formatter: SQL tokenizer, pretty-printer, compressor, and HTML/ANSI highlighters."
-lead = "Tokenizes, formats, compresses, and syntax-highlights SQL queries with the output of doctrine/sql-formatter 1.5.4, apart from five documented differences. Uses a zero-dependency linear-time byte scanner, matches PHP HTML 4.01 entity escaping, and includes a Laravel for Rust adapter for bounded query logging and the sql:format console command. Verified against 143 PHP-generated fixtures."
+lead = "Tokenizes, formats, compresses, and syntax-highlights SQL queries with the output of doctrine/sql-formatter 1.5.4, apart from five documented differences. Uses a zero-dependency linear-time byte scanner, matches PHP HTML 4.01 entity escaping, and includes a Laravel for Rust adapter for bounded query logging and the sql:format console command. Verified against 144 PHP-generated fixtures."
 install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-sql-formatter laravel-rust-sql-formatter"
 
 [[feature]]
@@ -23,7 +23,7 @@ title = "Laravel 0.4 adapter and sql:format command"
 text = "Register SqlFormatterServiceProvider for typed SQL_FORMATTER_* config, bounded query-log formatting via SqlFormatterService, and the sql:format console command."
 
 [[feature]]
-title = "143 PHP parity fixtures and fuzz target"
+title = "144 PHP parity fixtures and fuzz target"
 text = "Every tokenizer rule, formatting branch, highlighter mode, and compression edge case is tested against pinned PHP 8.5 fixtures and a libFuzzer target."
 
 [[example]]

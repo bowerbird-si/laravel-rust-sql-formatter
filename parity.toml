@@ -24,7 +24,7 @@ outputs = ["conformance/fixtures"]
 hand_maintained = ["conformance/fixtures/differences.json"]
 
 [fixtures]
-count = 143
+count = 144
 source = "self"
 
 [parity]
@@ -269,6 +269,7 @@ tests = [
   "conformance/fixtures/compress.json#cmp-postgres-hash-operators-preserved",
   "conformance/fixtures/compress.json#cmp-unclosed-block-comment-stripped",
   "conformance/fixtures/compress.json#cmp-comments-only",
+  "conformance/cases/compress.json#cmp-trailing-nul",
 ]
 
 [[ability]]

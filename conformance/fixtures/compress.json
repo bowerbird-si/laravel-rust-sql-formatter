@@ -88,6 +88,16 @@
             "out": {
                 "output": ""
             }
+        },
+        {
+            "id": "cmp-trailing-nul",
+            "fn": "formatter.compress",
+            "args": {
+                "sql": "SELECT 1\u0000"
+            },
+            "out": {
+                "output": "SELECT 1"
+            }
         }
     ]
 }
