@@ -113,6 +113,16 @@
       "id": "null-hl-output",
       "fn": "highlighter.null",
       "args": { "method": "output", "value": "SELECT 1" }
+    },
+    {
+      "id": "html-hl-error-escapes-html",
+      "fn": "highlighter.html",
+      "args": { "method": "highlight_error", "value": "<img src=x onerror=alert(1)> & \"q\"" }
+    },
+    {
+      "id": "html-hl-error-message-escapes-html",
+      "fn": "highlighter.html",
+      "args": { "method": "highlight_error_message", "value": "a <b> & c" }
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "about": "The output of the ports for cases whose fixture records an exception PHP itself throws. doctrine/sql-formatter 1.5.4 on PHP 8 throws ValueError from SqlFormatter::format() when a stray token lowers the indentation below zero right after a newline: it then repeats the tab a negative number of times. The Rust and Go ports return the text formatted so far with the stray token marked as an error instead. This is the documented difference `formatter.format_stray_token_after_statement` in parity.toml.",
+  "about": "The output of the Rust and Go ports for the cases where they differ from PHP on purpose. SqlFormatter::format() of PHP 8 throws ValueError when a stray token lowers the indentation below zero right after a newline: it then repeats the tab a negative number of times. The ports return the text formatted so far with the stray token marked as an error (parity.toml row formatter.format_stray_token_after_statement). HtmlHighlighter::highlightError() and highlightErrorMessage() put their value into the span unescaped; the ports escape it like every other token (parity.toml row highlighter.html_error_value).",
   "cases": [
     {
       "id": "fmt-stray-close-after-statement",
@@ -16,6 +16,14 @@
     {
       "id": "fmt-stray-end-loop-after-statement-cli",
       "output": "x\u001b[0m;\u001b[0m\n\n\u001b[37mEND\u001b[0m LOOP\u001b[0m\n"
+    },
+    {
+      "id": "html-hl-error-escapes-html",
+      "output": "\n<span style=\"background-color: red;\">&lt;img src=x onerror=alert(1)&gt; &amp; &quot;q&quot;</span>"
+    },
+    {
+      "id": "html-hl-error-message-escapes-html",
+      "output": "\n<span style=\"background-color: red;\">a &lt;b&gt; &amp; c</span>"
     }
   ]
 }

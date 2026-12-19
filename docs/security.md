@@ -19,6 +19,8 @@ For reporting vulnerabilities, see the [Security policy](../SECURITY.md). For th
 - All 248 non-ASCII HTML 4.01 named entities (such as `é` -> `&eacute;` and `©` -> `&copy;`) are encoded identically to PHP.
 - Invalid UTF-8 byte sequences passed to `highlight_bytes` are silently dropped (`ENT_IGNORE`).
 
+Unlike PHP, `HtmlHighlighter::highlight_error` and `highlight_error_message` escape their value, so an error message that quotes SQL cannot inject HTML (see "Differences from PHP" in the README).
+
 What your application must still do:
 
 1. **Never pass untrusted input into `HtmlHighlighter::with_attribute` or `with_attributes`.** Those strings are emitted verbatim inside `<span ...>` and `<pre ...>` opening tags (for example `class="sql-kw"`).

@@ -260,7 +260,8 @@ fn cursor_navigation_matches_php_fixtures() {
     assert!(checked >= 1);
 }
 
-/// `conformance/fixtures/differences.json`: the port's output for the cases where PHP itself throws.
+/// `conformance/fixtures/differences.json`: the port's output for the cases where it differs from
+/// PHP on purpose.
 fn load_differences() -> BTreeMap<String, String> {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../conformance/fixtures/differences.json");
     let raw = std::fs::read_to_string(&path)
@@ -281,6 +282,37 @@ fn load_differences() -> BTreeMap<String, String> {
             (id.to_owned(), output.to_owned())
         })
         .collect()
+}
+
+/// The PHP fixture's output, or the port's own where the two differ on purpose.
+fn expected_output<'a>(case: &'a FixtureCase, differences: &'a BTreeMap<String, String>) -> &'a str {
+    differences.get(&case.id).map_or_else(
+        || {
+            case.out["output"]
+                .as_str()
+                .unwrap_or_else(|| panic!("case {} has no output", case.id))
+        },
+        String::as_str,
+    )
+}
+
+#[test]
+fn every_listed_difference_names_a_case() {
+    let differences = load_differences();
+    let ids: Vec<String> = [
+        "tokenizer.json",
+        "format.json",
+        "highlight.json",
+        "compress.json",
+        "highlighters.json",
+    ]
+    .into_iter()
+    .flat_map(|group| load_fixture(group).cases)
+    .map(|case| case.id)
+    .collect();
+    for id in differences.keys() {
+        assert!(ids.contains(id), "differences.json names the unknown case {id}");
+    }
 }
 
 /// PHP's output with every line's indentation capped at [`MAX_INDENT_DEPTH`] indent strings, which is
@@ -323,10 +355,12 @@ fn format_conformance_matches_php_fixtures() {
         if let Some(exception) = case.out.get("exception").and_then(Value::as_str) {
             // PHP 8 throws here; the port returns text instead (formatter.format_stray_token_after_statement).
             assert_eq!(exception, "ValueError", "case {}", case.id);
-            let expected = differences
-                .get(&case.id)
-                .unwrap_or_else(|| panic!("differences.json has no output for case {}", case.id));
-            assert_eq!(actual, expected.as_str(), "case {} failed", case.id);
+            assert_eq!(
+                actual,
+                expected_output(&case, &differences),
+                "case {} failed",
+                case.id
+            );
             php_throws += 1;
             continue;
         }
@@ -391,10 +425,15 @@ fn compress_conformance_matches_php_fixtures() {
 #[test]
 fn highlighters_conformance_matches_php_fixtures() {
     let fixture = load_fixture("highlighters.json");
+    let differences = load_differences();
+    let mut differing = 0usize;
     assert!(!fixture.cases.is_empty());
 
     for case in fixture.cases {
         let method = case.args["method"].as_str().expect("method");
+        if differences.contains_key(&case.id) {
+            differing += 1;
+        }
         match case.func.as_str() {
             "highlighter.html" => {
                 let hl = build_html_highlighter(&case.args);
@@ -407,7 +446,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.highlight_token(ty, val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -423,7 +462,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.highlight_error(val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -432,7 +471,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.highlight_error_message(val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -441,7 +480,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.output(val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -460,7 +499,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.highlight_token(ty, val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -469,7 +508,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.highlight_error(val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -478,7 +517,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.highlight_error_message(val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -487,7 +526,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.output(val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -506,7 +545,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.highlight_token(ty, val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -515,7 +554,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.highlight_error(val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -524,7 +563,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.highlight_error_message(val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -533,7 +572,7 @@ fn highlighters_conformance_matches_php_fixtures() {
                         let val = case.args["value"].as_str().expect("value");
                         assert_eq!(
                             hl.output(val),
-                            case.out["output"].as_str().expect("output"),
+                            expected_output(&case, &differences),
                             "case {}",
                             case.id
                         );
@@ -544,6 +583,11 @@ fn highlighters_conformance_matches_php_fixtures() {
             other => panic!("unknown func {other}"),
         }
     }
+
+    assert!(
+        differing >= 2,
+        "expected cases where the port escapes a value PHP passes through, got {differing}"
+    );
 }
 
 struct BracketHighlighter;

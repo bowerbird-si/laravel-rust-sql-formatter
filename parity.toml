@@ -24,7 +24,7 @@ outputs = ["conformance/fixtures"]
 hand_maintained = ["conformance/fixtures/differences.json"]
 
 [fixtures]
-count = 141
+count = 143
 source = "self"
 
 [parity]
@@ -367,6 +367,18 @@ tests = [
 # ---------------------------------------------------------------------------
 # CLI script
 # ---------------------------------------------------------------------------
+
+[[ability]]
+id = "highlighter.html_error_value"
+upstream = "HtmlHighlighter::highlightError() and highlightErrorMessage() put their value into the span unescaped"
+status = "diverged"
+core = false
+reason = "PHP does not escape the value, so a direct call with untrusted text can inject HTML. This port escapes it with the same HTML 4.01 entities as every other token. SqlFormatter::format only passes ) and a constant warning, so its output does not change."
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::highlighters_conformance_matches_php_fixtures",
+  "conformance/cases/highlighters.json#html-hl-error-escapes-html",
+  "conformance/cases/highlighters.json#html-hl-error-message-escapes-html",
+]
 
 [[ability]]
 id = "cli.binary"
