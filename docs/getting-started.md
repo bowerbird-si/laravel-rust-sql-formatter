@@ -9,7 +9,7 @@ Install `laravel-rust-sql-formatter`, format and highlight your first SQL query,
 
 ## Install
 
-Add the adapter crate from Git while the package is pre-release:
+Add the adapter crate:
 
 ```shellscript
 cargo add --git https://github.com/bowerbird-si/laravel-rust-sql-formatter laravel-rust-sql-formatter
@@ -19,14 +19,14 @@ Or add it directly in `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-sql-formatter = { git = "https://github.com/bowerbird-si/laravel-rust-sql-formatter" }
+laravel-rust-sql-formatter = "0.1"
 ```
 
 To use the framework-free core crate without `laravel-rust`:
 
 ```toml
 [dependencies]
-laravel-rust-sql-formatter-core = { git = "https://github.com/bowerbird-si/laravel-rust-sql-formatter" }
+laravel-rust-sql-formatter-core = "0.1"
 ```
 
 ## Format, highlight, and compress SQL
