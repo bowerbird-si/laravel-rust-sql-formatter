@@ -53,6 +53,7 @@ sort($caseFiles);
 foreach ($caseFiles as $file) {
     $group = basename($file, '.json');
     $doc = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+    // A case may say which exception PHP itself throws (`expects`); the fixture records it instead of output.
     $out = [];
     foreach ($doc['cases'] as $case) {
         $entry = [
@@ -88,6 +89,25 @@ foreach ($caseFiles as $file) {
  * @return array<string, mixed>
  */
 function runCase(array $case, array $tokenTypeNames): array
+{
+    try {
+        return runUnguarded($case, $tokenTypeNames);
+    } catch (Throwable $e) {
+        if (($case['expects'] ?? null) === get_class($e)) {
+            return ['exception' => get_class($e), 'message' => $e->getMessage()];
+        }
+
+        throw $e;
+    }
+}
+
+/**
+ * @param array<string, mixed> $case
+ * @param array<int, string>   $tokenTypeNames
+ *
+ * @return array<string, mixed>
+ */
+function runUnguarded(array $case, array $tokenTypeNames): array
 {
     $fn = $case['fn'];
     $args = $case['args'] ?? [];

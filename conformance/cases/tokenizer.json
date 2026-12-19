@@ -157,6 +157,104 @@
           { "op": "previous", "except": 0 }
         ]
       }
+    },
+    {
+      "id": "tok-quote-close-before-final-newline",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT 'a'\n"
+      }
+    },
+    {
+      "id": "tok-double-quoted-close-before-final-newline",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT \"a\"\n"
+      }
+    },
+    {
+      "id": "tok-backtick-close-before-final-newline",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT `a`\n"
+      }
+    },
+    {
+      "id": "tok-bracket-close-before-final-newline",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT [a]\n"
+      }
+    },
+    {
+      "id": "tok-variable-quoted-name-close-before-final-newline",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT @'a'\n"
+      }
+    },
+    {
+      "id": "tok-quote-close-before-space-then-newline",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT 'a' \n"
+      }
+    },
+    {
+      "id": "tok-quote-close-before-two-newlines",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT 'a'\n\n"
+      }
+    },
+    {
+      "id": "tok-quote-close-before-crlf",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT 'a'\r\n"
+      }
+    },
+    {
+      "id": "tok-escaped-and-doubled-closes-before-final-newline",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT 'it''s\n', 'a\\'\n, \"b\"\"\"\n"
+      }
+    },
+    {
+      "id": "tok-number-gives-up-fraction",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT 1.5x, 747.7890e1, 1.2.3, 0x1F FROM t"
+      }
+    },
+    {
+      "id": "tok-number-before-quote",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT 12'x', 1\"a\", 2`b`, 3\"'` FROM t"
+      }
+    },
+    {
+      "id": "tok-two-word-keyword-second-word-not-delimited",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT a FROM t UNION ALLx, ORDER BY'x', GROUP BYX, ALTER TABLEx, DELETE FROMx, PARTITION BYa"
+      }
+    },
+    {
+      "id": "tok-two-word-keyword-head-without-second-word",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT a FROM t UNION SELECT b, ORDER BX, GROUP BX, ALTER TAB, DELETE FR, PARTITION B, UNION AL"
+      }
+    },
+    {
+      "id": "tok-join-keyword-second-word-not-delimited",
+      "fn": "tokenizer.tokenize",
+      "args": {
+        "sql": "SELECT * FROM a LEFT JOINX, b LEFT OUTER JOINX, c RIGHT JOINX, d INNER JOINX, e OUTER JOINX"
+      }
     }
   ]
 }

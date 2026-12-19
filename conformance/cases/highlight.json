@@ -82,6 +82,22 @@
         "sql": "",
         "highlighter": "cli"
       }
+    },
+    {
+      "id": "hl-html-quote-close-before-final-newline",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "SELECT 'a'\n",
+        "highlighter": "html"
+      }
+    },
+    {
+      "id": "hl-cli-quote-close-before-final-newline",
+      "fn": "formatter.highlight",
+      "args": {
+        "sql": "SELECT 'a'\n",
+        "highlighter": "cli"
+      }
     }
   ]
 }

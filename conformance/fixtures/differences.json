@@ -1,0 +1,21 @@
+{
+  "about": "The output of the ports for cases whose fixture records an exception PHP itself throws. doctrine/sql-formatter 1.5.4 on PHP 8 throws ValueError from SqlFormatter::format() when a stray token lowers the indentation below zero right after a newline: it then repeats the tab a negative number of times. The Rust and Go ports return the text formatted so far with the stray token marked as an error instead. This is the documented difference `formatter.format_stray_token_after_statement` in parity.toml.",
+  "cases": [
+    {
+      "id": "fmt-stray-close-after-statement",
+      "output": "a;\n\n)"
+    },
+    {
+      "id": "fmt-stray-end-after-statement",
+      "output": "SELECT\n  a;\n\nEND"
+    },
+    {
+      "id": "fmt-stray-when-after-statement-html",
+      "output": "<pre style=\"color: black; background-color: white;\"><span style=\"font-weight:bold;\">SELECT</span>\n  <span style=\"color: green;\">1</span><span >;</span>\n\n<span style=\"font-weight:bold;\">WHEN</span> <span style=\"color: #333;\">a</span> <span style=\"font-weight:bold;\">THEN</span>\n<span style=\"color: #333;\">b</span>\n<span style=\"background-color: red;\">WARNING: unclosed parentheses or section</span></pre>"
+    },
+    {
+      "id": "fmt-stray-end-loop-after-statement-cli",
+      "output": "x\u001b[0m;\u001b[0m\n\n\u001b[37mEND\u001b[0m LOOP\u001b[0m\n"
+    }
+  ]
+}

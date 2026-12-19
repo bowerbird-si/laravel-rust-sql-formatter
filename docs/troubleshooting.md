@@ -17,8 +17,14 @@ Diagnose configuration errors, unexpected formatting output, query-log truncatio
 ## `WARNING: unclosed parentheses or section` appears in formatted output
 
 - **Symptom:** Formatted SQL ends with `WARNING: unclosed parentheses or section` (or a red-highlighted `)` appears in HTML output).
-- **Cause:** The input SQL contains unbalanced `(`, `)`, `CASE`, `BEGIN`, or `LOOP` tokens without matching closing tokens. `SqlFormatter::format` never returns an error on invalid SQL; instead it reproduces `doctrine/sql-formatter`'s diagnostic marker.
+- **Cause:** The input SQL contains unbalanced `(`, `)`, `CASE`, `BEGIN`, or `LOOP` tokens without matching closing tokens. `SqlFormatter::format` never returns an error on invalid SQL; instead it reproduces `doctrine/sql-formatter`'s diagnostic marker. Where PHP 8 throws `ValueError` for a stray token right after a newline (as for `a;)` or `SELECT a; END`), this package returns the text and marks the token.
 - **Fix:** Inspect the input SQL for missing closing parentheses or `END` keywords, or check whether the query was truncated before formatting (for example by `SQL_FORMATTER_MAX_LOGGED_SQL_BYTES`).
+
+## Indentation stops getting deeper on deeply nested SQL
+
+- **Symptom:** With more than 128 nested parentheses, `CASE` or `BEGIN` blocks, every deeper line has the same indentation.
+- **Cause:** `SqlFormatter::format` caps the indentation at 128 levels (`MAX_INDENT_DEPTH`) so that the output stays proportional to the input. PHP indents by the full depth, which makes its output grow with the square of the depth.
+- **Fix:** None is needed for well-formed queries nested less than 129 levels; they are formatted exactly like PHP. For deeper input the tokens are all still there, one level of indentation beyond the cap is left out.
 
 ## Logged query ends with `/* truncated */`
 
@@ -31,6 +37,12 @@ Diagnose configuration errors, unexpected formatting output, query-log truncatio
 - **Symptom:** Calling `SqlFormatter::format` turns a tab character inside a SQL string literal (`'a\tb'`) into spaces (`'a  b'`).
 - **Cause:** `doctrine/sql-formatter` uses `\t` as its internal indentation marker and replaces every `\t` with `indent_string` before returning. This port preserves that behaviour for parity.
 - **Fix:** Pass `"\t"` to `format_with_indent` if you want tabs preserved, or use `highlight` / `compress` when you do not need re-indentation.
+
+## A string at the very end of the SQL keeps its trailing newline
+
+- **Symptom:** For SQL that ends with a closing quote and one newline, such as `SELECT 'a'\n`, `Tokenizer` returns the quote token `'a'\n` and `highlight()` puts the newline inside the `<span>`.
+- **Cause:** The upstream tokenizer patterns end a quoted token with `$`, which also matches before a final newline. Backtick and bracket quotes and quoted variable names behave the same way. This package reproduces PHP.
+- **Fix:** Strip the trailing newline from the SQL before formatting when it is not wanted. A space or a second newline before the end already prevents it.
 
 ## Non-UTF-8 bytes in SQL literals
 

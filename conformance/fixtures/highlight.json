@@ -121,6 +121,28 @@
             "out": {
                 "output": "\n"
             }
+        },
+        {
+            "id": "hl-html-quote-close-before-final-newline",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "SELECT 'a'\n",
+                "highlighter": "html"
+            },
+            "out": {
+                "output": "<pre style=\"color: black; background-color: white;\"><span style=\"font-weight:bold;\">SELECT</span> <span style=\"color: blue;\">'a'\n</span></pre>"
+            }
+        },
+        {
+            "id": "hl-cli-quote-close-before-final-newline",
+            "fn": "formatter.highlight",
+            "args": {
+                "sql": "SELECT 'a'\n",
+                "highlighter": "cli"
+            },
+            "out": {
+                "output": "\u001b[37mSELECT\u001b[0m \u001b[34;1m'a'\n\u001b[0m\n"
+            }
         }
     ]
 }

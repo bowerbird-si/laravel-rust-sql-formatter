@@ -219,11 +219,24 @@ fn scan_backtick_or_bracket(bytes: &[u8], offset: usize) -> usize {
                 i += 2;
                 continue;
             }
-            return i + 1;
+            return closing_end(bytes, i);
         }
         i += 1;
     }
     n
+}
+
+/// Gives the end of a quoted token whose closing delimiter is at `close_at`.
+///
+/// In the upstream patterns the loop alternative `` `(?:`|$) `` (and `'`, `"`, `]`) also takes a
+/// closing delimiter that is followed by `$`, and `$` matches before a final newline. The loop then
+/// reads that newline as ordinary content, so `"a"\n` is one quote token that includes the newline.
+fn closing_end(bytes: &[u8], close_at: usize) -> usize {
+    if bytes.get(close_at + 2).is_none() && bytes.get(close_at + 1) == Some(&b'\n') {
+        bytes.len()
+    } else {
+        close_at + 1
+    }
 }
 
 fn scan_quote(bytes: &[u8], offset: usize) -> usize {
@@ -241,7 +254,7 @@ fn scan_quote(bytes: &[u8], offset: usize) -> usize {
                 i += 2;
                 continue;
             }
-            return i + 1;
+            return closing_end(bytes, i);
         }
         i += 1;
     }
@@ -266,23 +279,40 @@ fn try_scan_variable(bytes: &[u8], offset: usize) -> Option<usize> {
     None
 }
 
+/// Scans `\d+(?:\.\d+)?` followed by the upstream lookahead. The fractional part is optional and not
+/// possessive, so `1.5x` gives up `.5` and matches `1`.
 fn try_scan_number(bytes: &[u8], offset: usize) -> Option<usize> {
     let n = bytes.len();
-    let mut end = offset + 1;
-    while end < n && bytes[end].is_ascii_digit() {
-        end += 1;
+    let mut int_end = offset + 1;
+    while int_end < n && bytes[int_end].is_ascii_digit() {
+        int_end += 1;
     }
-    if bytes.get(end) == Some(&b'.') && bytes.get(end + 1).is_some_and(u8::is_ascii_digit) {
-        end += 2;
+    if bytes.get(int_end) == Some(&b'.') && bytes.get(int_end + 1).is_some_and(u8::is_ascii_digit) {
+        let mut end = int_end + 2;
         while end < n && bytes[end].is_ascii_digit() {
             end += 1;
         }
+        if is_number_end(bytes, end) {
+            return Some(end);
+        }
     }
-    if is_word_or_number_delim(bytes, end) {
-        Some(end)
+    if is_number_end(bytes, int_end) {
+        Some(int_end)
     } else {
         None
     }
+}
+
+/// The NUMBER lookahead `(?=$|\s|"'`|<boundaries>)`. Upstream wrote `"'`` without the brackets of a
+/// character class, so it matches the literal three bytes `"'`` and a lone quote does not end a
+/// number.
+fn is_number_end(bytes: &[u8], pos: usize) -> bool {
+    pos >= bytes.len()
+        || is_pcre_ws(bytes[pos])
+        || (bytes.get(pos) == Some(&b'"')
+            && bytes.get(pos + 1) == Some(&b'\'')
+            && bytes.get(pos + 2) == Some(&b'`'))
+        || match_boundary_at(bytes, pos).is_some()
 }
 
 /// Scans an ASCII identifier word `[A-Za-z0-9_]+` starting at `offset` and copies its uppercase
@@ -318,14 +348,20 @@ fn skip_ws_required(bytes: &[u8], pos: usize) -> Option<usize> {
 /// Checks if `bytes[pos..]` matches `expected_upper` followed by a keyword delimiter or EOF.
 fn match_word_then_delim(bytes: &[u8], pos: usize, expected_upper: &[u8]) -> Option<usize> {
     let end = pos + expected_upper.len();
-    if end > bytes.len() {
+    if !word_matches(bytes, pos, expected_upper) {
         return None;
     }
-    if bytes[pos..end].eq_ignore_ascii_case(expected_upper) && is_keyword_delim_or_end(bytes, end) {
+    if is_keyword_delim_or_end(bytes, end) {
         Some(end)
     } else {
         None
     }
+}
+
+/// Checks if `bytes[pos..]` starts with `expected_upper`, ASCII case-insensitively.
+fn word_matches(bytes: &[u8], pos: usize, expected_upper: &[u8]) -> bool {
+    let end = pos + expected_upper.len();
+    end <= bytes.len() && bytes[pos..end].eq_ignore_ascii_case(expected_upper)
 }
 
 fn contains_sorted(list: &[&str], upper: &str) -> bool {
@@ -337,7 +373,8 @@ fn try_scan_reserved_toplevel(bytes: &[u8], offset: usize) -> Option<usize> {
     let (word_end, word_len) = scan_upper_word(bytes, offset, &mut buf)?;
     let word = std::str::from_utf8(&buf[..word_len]).ok()?;
 
-    // Check multi-word top-level keywords first (longest match wins, e.g. UNION ALL before UNION).
+    // The two-word top-level keywords: ALTER TABLE, DELETE FROM, GROUP BY, ORDER BY,
+    // PARTITION BY and UNION ALL.
     let multi_second: Option<&[u8]> = match word {
         "ALTER" => Some(b"TABLE"),
         "DELETE" => Some(b"FROM"),
@@ -348,11 +385,15 @@ fn try_scan_reserved_toplevel(bytes: &[u8], offset: usize) -> Option<usize> {
         _ => None,
     };
 
+    // Upstream builds `UNION(?>\s+ALL|)` with an atomic group. When the second word is there but
+    // fails its lookahead (`UNION ALLx`), the match does not fall back to the head alone, which
+    // then matches as a plain reserved word. Without the second word (`UNION SELECT`) the group
+    // matches nothing and the head is a top-level word of its own.
     if let Some(second) = multi_second
         && let Some(next_pos) = skip_ws_required(bytes, word_end)
-        && let Some(end) = match_word_then_delim(bytes, next_pos, second)
+        && word_matches(bytes, next_pos, second)
     {
-        return Some(end);
+        return match_word_then_delim(bytes, next_pos, second);
     }
 
     if !is_keyword_delim_or_end(bytes, word_end) {
@@ -382,26 +423,28 @@ fn try_scan_reserved_newline(bytes: &[u8], offset: usize) -> Option<usize> {
     let (word_end, word_len) = scan_upper_word(bytes, offset, &mut buf)?;
     let word = std::str::from_utf8(&buf[..word_len]).ok()?;
 
-    // Multi-word newline keywords:
-    // INNER JOIN, LEFT OUTER JOIN, LEFT JOIN, OUTER JOIN, RIGHT OUTER JOIN, RIGHT JOIN
+    // Multi-word newline keywords: INNER JOIN, LEFT OUTER JOIN, LEFT JOIN, OUTER JOIN,
+    // RIGHT OUTER JOIN, RIGHT JOIN. The upstream regex is `LEFT\s+(?>JOIN|OUTER\s+JOIN)`: the
+    // group is atomic, so once whitespace follows the head only a complete second word matches.
+    // `JOIN` comes first there, so `LEFT JOINX` does not fall back to `OUTER\s+JOIN` either.
     if matches!(word, "LEFT" | "RIGHT")
         && let Some(pos2) = skip_ws_required(bytes, word_end)
     {
+        if pos2 + 4 <= bytes.len() && bytes[pos2..pos2 + 4].eq_ignore_ascii_case(b"JOIN") {
+            return match_word_then_delim(bytes, pos2, b"JOIN");
+        }
         if pos2 + 5 <= bytes.len()
             && bytes[pos2..pos2 + 5].eq_ignore_ascii_case(b"OUTER")
             && let Some(pos3) = skip_ws_required(bytes, pos2 + 5)
-            && let Some(end) = match_word_then_delim(bytes, pos3, b"JOIN")
         {
-            return Some(end);
+            return match_word_then_delim(bytes, pos3, b"JOIN");
         }
-        if let Some(end) = match_word_then_delim(bytes, pos2, b"JOIN") {
-            return Some(end);
-        }
-    } else if matches!(word, "INNER" | "OUTER")
+        return None;
+    }
+    if matches!(word, "INNER" | "OUTER")
         && let Some(pos2) = skip_ws_required(bytes, word_end)
-        && let Some(end) = match_word_then_delim(bytes, pos2, b"JOIN")
     {
-        return Some(end);
+        return match_word_then_delim(bytes, pos2, b"JOIN");
     }
 
     if is_keyword_delim_or_end(bytes, word_end) && contains_sorted(RESERVED_NEWLINE, word) {

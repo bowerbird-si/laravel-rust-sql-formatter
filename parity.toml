@@ -21,14 +21,15 @@ php = "8.5"
 setup = "install-php-extensions @composer >/dev/null"
 command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
+hand_maintained = ["conformance/fixtures/differences.json"]
 
 [fixtures]
-count = 104
+count = 129
 source = "self"
 
 [parity]
 level = "full"
-verified = 2026-12-16
+verified = 2026-12-19
 
 # ---------------------------------------------------------------------------
 # Tokenizer, Token, and Cursor
@@ -75,6 +76,14 @@ tests = [
   "conformance/fixtures/tokenizer.json#tok-backtick-and-brackets-escaped",
   "conformance/fixtures/tokenizer.json#tok-backtick-unclosed",
   "conformance/fixtures/tokenizer.json#tok-bracket-unclosed",
+  "conformance/cases/tokenizer.json#tok-quote-close-before-final-newline",
+  "conformance/cases/tokenizer.json#tok-double-quoted-close-before-final-newline",
+  "conformance/cases/tokenizer.json#tok-backtick-close-before-final-newline",
+  "conformance/cases/tokenizer.json#tok-bracket-close-before-final-newline",
+  "conformance/cases/tokenizer.json#tok-quote-close-before-space-then-newline",
+  "conformance/cases/tokenizer.json#tok-quote-close-before-two-newlines",
+  "conformance/cases/tokenizer.json#tok-quote-close-before-crlf",
+  "conformance/cases/tokenizer.json#tok-escaped-and-doubled-closes-before-final-newline",
 ]
 
 [[ability]]
@@ -86,6 +95,7 @@ tests = [
   "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::tokenizer_conformance_matches_php_fixtures",
   "conformance/fixtures/tokenizer.json#tok-variables-all-forms",
   "conformance/fixtures/tokenizer.json#tok-lone-at-and-colon-and-cast",
+  "conformance/cases/tokenizer.json#tok-variable-quoted-name-close-before-final-newline",
 ]
 
 [[ability]]
@@ -97,6 +107,8 @@ tests = [
   "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::tokenizer_conformance_matches_php_fixtures",
   "conformance/fixtures/tokenizer.json#tok-numbers-decimal-hex-binary",
   "conformance/fixtures/tokenizer.json#tok-boundaries-and-tilde",
+  "conformance/cases/tokenizer.json#tok-number-gives-up-fraction",
+  "conformance/cases/tokenizer.json#tok-number-before-quote",
 ]
 
 [[ability]]
@@ -110,6 +122,9 @@ tests = [
   "conformance/fixtures/tokenizer.json#tok-character-set-lookbehind",
   "conformance/fixtures/tokenizer.json#tok-multiword-keywords-extra-whitespace",
   "conformance/fixtures/tokenizer.json#tok-functions-require-open-paren",
+  "conformance/cases/tokenizer.json#tok-two-word-keyword-second-word-not-delimited",
+  "conformance/cases/tokenizer.json#tok-two-word-keyword-head-without-second-word",
+  "conformance/cases/tokenizer.json#tok-join-keyword-second-word-not-delimited",
 ]
 
 [[ability]]
@@ -151,6 +166,8 @@ tests = [
   "conformance/fixtures/format.json#fmt-tab-in-literal-replaced-by-indent",
   "conformance/fixtures/format.json#fmt-update-with-subquery",
   "conformance/fixtures/format.json#fmt-union-all",
+  "conformance/cases/format.json#fmt-quote-close-before-final-newline-html",
+  "conformance/cases/format.json#fmt-quote-close-before-final-newline-cli",
 ]
 
 [[ability]]
@@ -203,6 +220,8 @@ tests = [
   "conformance/fixtures/format.json#fmt-multiline-left-outer-join-html",
   "conformance/fixtures/format.json#fmt-postgres-operators-and-cast",
   "conformance/fixtures/format.json#fmt-straight-join-and-dot-keywords",
+  "conformance/cases/format.json#fmt-two-word-keyword-second-word-not-delimited",
+  "conformance/cases/format.json#fmt-number-gives-up-fraction-html",
 ]
 
 [[ability]]
@@ -219,6 +238,8 @@ tests = [
   "conformance/fixtures/highlight.json#hl-basic-null-passthrough",
   "conformance/fixtures/highlight.json#hl-empty-html",
   "conformance/fixtures/highlight.json#hl-empty-cli",
+  "conformance/cases/highlight.json#hl-html-quote-close-before-final-newline",
+  "conformance/cases/highlight.json#hl-cli-quote-close-before-final-newline",
 ]
 
 [[ability]]
@@ -244,6 +265,33 @@ upstream = "SqlFormatter::__construct(null) automatic PHP_SAPI === 'cli' highlig
 status = "diverged"
 core = false
 reason = "Rust has no PHP_SAPI runtime switch; callers select NullHighlighter, HtmlHighlighter, or CliHighlighter explicitly, or configure the default highlighter in the Laravel adapter."
+
+[[ability]]
+id = "formatter.format_stray_token_after_statement"
+upstream = "SqlFormatter::format() when a stray token lowers the indentation below zero right after a newline, such as ) after a;) or END after SELECT a;"
+status = "diverged"
+core = false
+reason = "PHP 8 throws ValueError there: it repeats the indentation tab a negative number of times. This port returns the text formatted so far and marks the stray token as an error, as it does for every unmatched token."
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::format_conformance_matches_php_fixtures",
+  "crates/laravel-rust-sql-formatter-core/tests/security.rs::stray_token_after_statement_returns_text_where_php_throws",
+  "conformance/cases/format.json#fmt-stray-close-after-statement",
+  "conformance/cases/format.json#fmt-stray-end-after-statement",
+  "conformance/cases/format.json#fmt-stray-when-after-statement-html",
+  "conformance/cases/format.json#fmt-stray-end-loop-after-statement-cli",
+]
+
+[[ability]]
+id = "formatter.format_deep_nesting"
+upstream = "SqlFormatter::format() indents every line by the full nesting depth"
+status = "diverged"
+core = false
+reason = "PHP writes the full depth on every line, so n nested parentheses produce about n²/2 bytes of indentation. This port caps indentation at 128 levels (MAX_INDENT_DEPTH): deeper lines keep 128 indent strings, and nothing else changes."
+tests = [
+  "crates/laravel-rust-sql-formatter-core/tests/conformance.rs::format_conformance_matches_php_fixtures",
+  "crates/laravel-rust-sql-formatter-core/tests/security.rs::indentation_is_capped_where_php_grows_quadratically",
+  "conformance/cases/format.json#fmt-indent-depth-capped",
+]
 
 # ---------------------------------------------------------------------------
 # Highlighters

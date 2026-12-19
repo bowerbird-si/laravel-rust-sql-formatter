@@ -1,5 +1,5 @@
 tagline = "Rust port of doctrine/sql-formatter: SQL tokenizer, pretty-printer, compressor, and HTML/ANSI highlighters."
-lead = "Tokenizes, formats, compresses, and syntax-highlights SQL queries with byte-identical doctrine/sql-formatter 1.5.4 parity. Uses a zero-dependency linear-time byte scanner, matches PHP HTML 4.01 entity escaping, and includes a Laravel for Rust adapter for bounded query logging and the sql:format console command. Verified against 104 PHP-generated fixtures."
+lead = "Tokenizes, formats, compresses, and syntax-highlights SQL queries with the output of doctrine/sql-formatter 1.5.4, apart from four documented differences. Uses a zero-dependency linear-time byte scanner, matches PHP HTML 4.01 entity escaping, and includes a Laravel for Rust adapter for bounded query logging and the sql:format console command. Verified against 129 PHP-generated fixtures."
 install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-sql-formatter laravel-rust-sql-formatter"
 
 [[feature]]
@@ -7,7 +7,7 @@ title = "Linear-time SQL tokenizer"
 text = "Hand-written byte scanner with zero runtime dependencies and no regex backtracking, covering comments, quotes, brackets, variables, PostgreSQL operators, and SQL functions."
 
 [[feature]]
-title = "Byte-identical pretty-printing"
+title = "Pretty-printing that matches PHP"
 text = "Matches doctrine/sql-formatter 1.5.4 across inline and block parentheses, CASE/BEGIN/LOOP blocks, CTEs, window clauses, LIMIT commas, negative numbers, and custom indentation."
 
 [[feature]]
@@ -19,11 +19,11 @@ title = "Comment stripping and compression"
 text = "Removes --, #, and /* ... */ comments while preserving PostgreSQL #>, #>>, and <#> operators, quoted strings, and single-space multi-word keywords."
 
 [[feature]]
-title = "Laravel 0.3 adapter and sql:format command"
+title = "Laravel 0.4 adapter and sql:format command"
 text = "Register SqlFormatterServiceProvider for typed SQL_FORMATTER_* config, bounded query-log formatting via SqlFormatterService, and the sql:format console command."
 
 [[feature]]
-title = "104 PHP parity fixtures and fuzz target"
+title = "129 PHP parity fixtures and fuzz target"
 text = "Every tokenizer rule, formatting branch, highlighter mode, and compression edge case is tested against pinned PHP 8.5 fixtures and a libFuzzer target."
 
 [[example]]

@@ -11,6 +11,14 @@ use crate::tokenizer::{Tokenizer, is_pcre_ws, tokenize_spans};
 /// Default two-space indentation string matching `SqlFormatter::format()`'s `$indentString = '  '`.
 pub const DEFAULT_INDENT: &str = "  ";
 
+/// Largest indentation depth that [`SqlFormatter::format_with_indent`] emits.
+///
+/// Every nesting level adds one indent string to each following line, so without a limit `n` nested
+/// opening parentheses would produce about `n²/2` bytes of indentation, as in PHP. Lines deeper than
+/// this many levels keep this many indent strings; the rest of the output does not change. PHP has
+/// no such limit.
+pub const MAX_INDENT_DEPTH: usize = 128;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum IndentType {
     Block,
@@ -484,21 +492,22 @@ fn rtrim_spaces_and_tabs(out: &mut String) {
     }
 }
 
+/// Number of tabs that indent a line at `indent_level`: the level, capped at [`MAX_INDENT_DEPTH`].
+#[inline]
+fn indent_width(indent_level: isize) -> usize {
+    usize::try_from(indent_level).unwrap_or(0).min(MAX_INDENT_DEPTH)
+}
+
 #[inline]
 fn push_tabs(out: &mut String, indent_level: isize) {
-    if let Ok(count) = usize::try_from(indent_level) {
-        for _ in 0..count {
-            out.push('\t');
-        }
+    for _ in 0..indent_width(indent_level) {
+        out.push('\t');
     }
 }
 
 #[inline]
 fn repeat_tabs(indent_level: isize) -> String {
-    match usize::try_from(indent_level) {
-        Ok(count) => "\t".repeat(count),
-        Err(_) => String::new(),
-    }
+    "\t".repeat(indent_width(indent_level))
 }
 
 #[inline]
@@ -519,11 +528,16 @@ fn decrease_indentation_level(
     indent_types.pop();
     *indent_level -= 1;
 
+    // PHP 8 throws `ValueError` when the level drops below zero right after a newline (as for
+    // `a;)`), because it then repeats the tab a negative number of times. This port keeps the text
+    // formatted so far and the caller marks the unmatched token (see "Differences from PHP").
     let Ok(level) = usize::try_from(*indent_level) else {
         return;
     };
 
-    let tail_len = level + 2;
+    // The last line is indented one level deeper than the new level.
+    let line_tabs = (level + 1).min(MAX_INDENT_DEPTH);
+    let tail_len = line_tabs + 1;
     let bytes = out.as_bytes();
     let tail = if tail_len >= bytes.len() {
         bytes
@@ -539,7 +553,7 @@ fn decrease_indentation_level(
         return;
     }
 
-    let mut rtrim_len = level + 1;
+    let mut rtrim_len = line_tabs;
     while rtrim_len + 2 <= bytes.len() && bytes[bytes.len() - (rtrim_len + 2)] == b'\n' {
         rtrim_len += 1;
     }

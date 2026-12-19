@@ -37,7 +37,7 @@ mod token;
 mod tokenizer;
 
 pub use cursor::Cursor;
-pub use formatter::{DEFAULT_INDENT, SqlFormatter};
+pub use formatter::{DEFAULT_INDENT, MAX_INDENT_DEPTH, SqlFormatter};
 pub use highlighter::{CliHighlighter, HighlightKey, Highlighter, HtmlHighlighter, NullHighlighter};
 pub use html_entities::{escape_html_entities, escape_html_entities_bytes};
 pub use token::{Token, TokenType};

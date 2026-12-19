@@ -2101,6 +2101,1120 @@
                     null
                 ]
             }
+        },
+        {
+            "id": "tok-quote-close-before-final-newline",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT 'a'\n"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "'a'\n"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-double-quoted-close-before-final-newline",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT \"a\"\n"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "\"a\"\n"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-backtick-close-before-final-newline",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT `a`\n"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 3,
+                        "type_name": "backtick_quote",
+                        "value": "`a`\n"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-bracket-close-before-final-newline",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT [a]\n"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 3,
+                        "type_name": "backtick_quote",
+                        "value": "[a]\n"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-variable-quoted-name-close-before-final-newline",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT @'a'\n"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 11,
+                        "type_name": "variable",
+                        "value": "@'a'\n"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-quote-close-before-space-then-newline",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT 'a' \n"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "'a'"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " \n"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-quote-close-before-two-newlines",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT 'a'\n\n"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "'a'"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": "\n\n"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-quote-close-before-crlf",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT 'a'\r\n"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "'a'"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": "\r\n"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-escaped-and-doubled-closes-before-final-newline",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT 'it''s\n', 'a\\'\n, \"b\"\"\"\n"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "'it''s\n'"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "'a\\'\n, \"b\"\"\"\n"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-number-gives-up-fraction",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT 1.5x, 747.7890e1, 1.2.3, 0x1F FROM t"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 10,
+                        "type_name": "number",
+                        "value": "1"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": "."
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "5x"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 10,
+                        "type_name": "number",
+                        "value": "747"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": "."
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "7890e1"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 10,
+                        "type_name": "number",
+                        "value": "1.2"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": "."
+                    },
+                    {
+                        "type": 10,
+                        "type_name": "number",
+                        "value": "3"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "0x1F"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "FROM"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "t"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-number-before-quote",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT 12'x', 1\"a\", 2`b`, 3\"'` FROM t"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "12"
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "'x'"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "1"
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "\"a\""
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "2"
+                    },
+                    {
+                        "type": 3,
+                        "type_name": "backtick_quote",
+                        "value": "`b`"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 10,
+                        "type_name": "number",
+                        "value": "3"
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "\"'` FROM t"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-two-word-keyword-second-word-not-delimited",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT a FROM t UNION ALLx, ORDER BY'x', GROUP BYX, ALTER TABLEx, DELETE FROMx, PARTITION BYa"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "a"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "FROM"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "t"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "UNION"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "ALLx"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "ORDER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "BY"
+                    },
+                    {
+                        "type": 2,
+                        "type_name": "quote",
+                        "value": "'x'"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "GROUP"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "BYX"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "ALTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "TABLEx"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "DELETE"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "FROMx"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "PARTITION"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "BYa"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-two-word-keyword-head-without-second-word",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT a FROM t UNION SELECT b, ORDER BX, GROUP BX, ALTER TAB, DELETE FR, PARTITION B, UNION AL"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "a"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "FROM"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "t"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "UNION"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "b"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "ORDER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "BX"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "GROUP"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "BX"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "ALTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "TAB"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "DELETE"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "FR"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "PARTITION"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "B"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "UNION"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "AL"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "tok-join-keyword-second-word-not-delimited",
+            "fn": "tokenizer.tokenize",
+            "args": {
+                "sql": "SELECT * FROM a LEFT JOINX, b LEFT OUTER JOINX, c RIGHT JOINX, d INNER JOINX, e OUTER JOINX"
+            },
+            "out": {
+                "tokens": [
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "SELECT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": "*"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 5,
+                        "type_name": "reserved_toplevel",
+                        "value": "FROM"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "a"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "LEFT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "JOINX"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "b"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "LEFT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "OUTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "JOINX"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "c"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "RIGHT"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "JOINX"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "d"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "INNER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "JOINX"
+                    },
+                    {
+                        "type": 7,
+                        "type_name": "boundary",
+                        "value": ","
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "e"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 4,
+                        "type_name": "reserved",
+                        "value": "OUTER"
+                    },
+                    {
+                        "type": 0,
+                        "type_name": "whitespace",
+                        "value": " "
+                    },
+                    {
+                        "type": 1,
+                        "type_name": "word",
+                        "value": "JOINX"
+                    }
+                ]
+            }
         }
     ]
 }

@@ -1,6 +1,6 @@
 # Formatting and highlighting
 
-Learn how `Tokenizer`, `SqlFormatter`, and the built-in highlighters format, syntax-highlight, and compress SQL queries identically to `doctrine/sql-formatter` 1.5.4.
+Learn how `Tokenizer`, `SqlFormatter`, and the built-in highlighters format, syntax-highlight, and compress SQL queries as `doctrine/sql-formatter` 1.5.4 does, apart from the differences listed in [Migrating from PHP](migrating-from-php.md#deliberate-differences-from-php).
 
 ## Choosing a highlighter
 
@@ -33,6 +33,8 @@ Formatting handles:
 - `CASE` / `WHEN` / `THEN` / `ELSE` / `END`, `BEGIN` / `END`, and `LOOP` / `END LOOP` blocks.
 - Multi-statement batches separated by `;`, resetting special clause indentation between statements.
 - Unmatched closing `)` tokens (highlighted via `highlight_error`) and unclosed `(` or block sections (annotated with `WARNING: unclosed parentheses or section`).
+
+Indentation is capped at 128 levels (`MAX_INDENT_DEPTH`), so the output stays proportional to the input even for deeply nested SQL. PHP indents by the full depth; see [Migrating from PHP](migrating-from-php.md#deliberate-differences-from-php).
 
 ## Highlighting without reformatting
 

@@ -34,4 +34,6 @@ What your application must still do:
 
 - Both library crates enforce `#![forbid(unsafe_code)]`, `#![deny(missing_docs)]`, `clippy::unwrap_used = "deny"`, and `clippy::expect_used = "deny"`.
 - `Tokenizer` is a hand-written byte scanner with zero regex dependencies and binary search over sorted keyword tables, running in guaranteed O(n) time even on pathological inputs (such as 100,000 spaces after a function name, deeply nested parentheses, or unclosed quotes and comments).
+- `SqlFormatter::format` indents each line by its nesting depth, capped at 128 levels (`MAX_INDENT_DEPTH`), so its output stays proportional to the input. PHP has no cap: deeply nested parentheses, `CASE` or `BEGIN` blocks make its output grow with the square of the depth (see "Differences from PHP" in the README).
+- A stray token right after a statement, such as `)` in `a;)`, makes PHP 8 throw `ValueError` from `format()`. Here `format()` returns the text formatted so far and marks the stray token as an error. No input makes it panic.
 - A libFuzzer target (`fuzz/fuzz_targets/format_sql.rs`) with a committed seed corpus (`fuzz/corpus/format_sql/`) exercises tokenization, formatting, compression, and binary HTML highlighting over arbitrary byte inputs.

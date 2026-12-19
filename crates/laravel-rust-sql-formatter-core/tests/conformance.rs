@@ -4,8 +4,8 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use laravel_rust_sql_formatter_core::{
-    CliHighlighter, HighlightKey, Highlighter, HtmlHighlighter, NullHighlighter, SqlFormatter, Token,
-    TokenType, Tokenizer,
+    CliHighlighter, HighlightKey, Highlighter, HtmlHighlighter, MAX_INDENT_DEPTH, NullHighlighter,
+    SqlFormatter, Token, TokenType, Tokenizer,
 };
 use serde::Deserialize;
 use serde_json::Value;
@@ -260,19 +260,97 @@ fn cursor_navigation_matches_php_fixtures() {
     assert!(checked >= 1);
 }
 
+/// `conformance/fixtures/differences.json`: the port's output for the cases where PHP itself throws.
+fn load_differences() -> BTreeMap<String, String> {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../conformance/fixtures/differences.json");
+    let raw = std::fs::read_to_string(&path)
+        .unwrap_or_else(|err| panic!("failed to read {}: {err}", path.display()));
+    let doc: Value =
+        serde_json::from_str(&raw).unwrap_or_else(|err| panic!("failed to parse {}: {err}", path.display()));
+    doc["cases"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{} has no cases array", path.display()))
+        .iter()
+        .map(|entry| {
+            let id = entry["id"]
+                .as_str()
+                .unwrap_or_else(|| panic!("{}: a case has no id", path.display()));
+            let output = entry["output"]
+                .as_str()
+                .unwrap_or_else(|| panic!("{}: case {id} has no output", path.display()));
+            (id.to_owned(), output.to_owned())
+        })
+        .collect()
+}
+
+/// PHP's output with every line's indentation capped at [`MAX_INDENT_DEPTH`] indent strings, which is
+/// what this port emits (the documented difference `formatter.format_deep_nesting`).
+fn cap_indentation(php: &str, indent: &str) -> String {
+    if indent.is_empty() {
+        return php.to_owned();
+    }
+    let mut out = String::with_capacity(php.len());
+    for (i, line) in php.split('\n').enumerate() {
+        if i > 0 {
+            out.push('\n');
+        }
+        let mut rest = line;
+        let mut depth = 0usize;
+        while let Some(stripped) = rest.strip_prefix(indent) {
+            rest = stripped;
+            depth += 1;
+        }
+        out.push_str(&indent.repeat(depth.min(MAX_INDENT_DEPTH)));
+        out.push_str(rest);
+    }
+    out
+}
+
 #[test]
 fn format_conformance_matches_php_fixtures() {
     let fixture = load_fixture("format.json");
+    let differences = load_differences();
     assert!(!fixture.cases.is_empty());
+    let mut php_throws = 0usize;
+    let mut capped = 0usize;
 
     for case in fixture.cases {
         let sql = case.args["sql"].as_str().expect("sql");
         let indent = case.args.get("indent").and_then(Value::as_str).unwrap_or("  ");
         let formatter = SqlFormatter::new(build_boxed_highlighter(&case.args));
         let actual = formatter.format_with_indent(sql, indent);
+
+        if let Some(exception) = case.out.get("exception").and_then(Value::as_str) {
+            // PHP 8 throws here; the port returns text instead (formatter.format_stray_token_after_statement).
+            assert_eq!(exception, "ValueError", "case {}", case.id);
+            let expected = differences
+                .get(&case.id)
+                .unwrap_or_else(|| panic!("differences.json has no output for case {}", case.id));
+            assert_eq!(actual, expected.as_str(), "case {} failed", case.id);
+            php_throws += 1;
+            continue;
+        }
+
         let expected = case.out["output"].as_str().expect("output");
-        assert_eq!(actual, expected, "case {} failed", case.id);
+        if actual != expected {
+            assert_eq!(
+                actual,
+                cap_indentation(expected, indent),
+                "case {} failed",
+                case.id
+            );
+            capped += 1;
+        }
     }
+
+    assert!(
+        php_throws >= 4,
+        "expected cases where PHP throws, got {php_throws}"
+    );
+    assert!(
+        capped >= 1,
+        "expected a case deeper than MAX_INDENT_DEPTH, got {capped}"
+    );
 }
 
 #[test]
