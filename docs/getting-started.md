@@ -5,7 +5,7 @@ Install `laravel-rust-sql-formatter`, format and highlight your first SQL query,
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024).
-- For the Laravel adapter: `laravel-rust` 0.3. If you do not use Laravel, depend on `laravel-rust-sql-formatter-core` instead (zero runtime dependencies).
+- For the Laravel adapter: `laravel-rust` 0.4. If you do not use Laravel, depend on `laravel-rust-sql-formatter-core` instead (zero runtime dependencies).
 
 ## Install
 
