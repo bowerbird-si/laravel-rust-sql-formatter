@@ -1,5 +1,6 @@
 //! The `sql:format` console command.
 
+use std::borrow::Cow;
 use std::io::Read as _;
 
 use laravel::console::{Console, clap, command};
@@ -57,16 +58,17 @@ impl SqlFormatCommand {
             ));
         }
 
-        let input = match self.sql.as_deref() {
-            Some(s) if s != "-" => s.to_owned(),
-            _ => match stdin_override {
-                Some(s) => s.to_owned(),
+        // An argument other than `-` is the statement; otherwise read the override or stdin.
+        let input: Cow<'_, str> = match self.sql.as_deref().filter(|s| *s != "-") {
+            Some(s) => Cow::Borrowed(s),
+            None => match stdin_override {
+                Some(s) => Cow::Borrowed(s),
                 None => {
                     let mut buf = String::new();
                     std::io::stdin()
                         .read_to_string(&mut buf)
                         .map_err(|err| ConfigError::new(format!("Failed to read stdin: {err}")))?;
-                    buf
+                    Cow::Owned(buf)
                 }
             },
         };
