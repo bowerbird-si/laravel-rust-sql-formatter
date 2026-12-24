@@ -1,7 +1,7 @@
 # laravel-rust-sql-formatter
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-sql-formatter/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-sql-formatter/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-sql-formatter?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-sql-formatter) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-sql-formatter?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-sql-formatter) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20144%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-sql-formatter/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-sql-formatter/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-sql-formatter?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-sql-formatter) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-sql-formatter?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-sql-formatter) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20144%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Rust port of [`doctrine/sql-formatter`](https://github.com/doctrine/sql-formatter): SQL tokenizer, pretty-printer, compressor, and HTML/ANSI syntax highlighters.
@@ -14,7 +14,7 @@ It ships a zero-dependency framework-free core crate (`laravel-rust-sql-formatte
 
 ```toml
 [dependencies]
-laravel-rust-sql-formatter = "0.1"
+laravel-rust-sql-formatter = "0.2"
 ```
 
 ```rust
@@ -88,7 +88,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-sql-formatter/blob/
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-sql-formatter` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-sql-formatter` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 | `laravel-rust-sql-formatter-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 

@@ -5,28 +5,28 @@ Install `laravel-rust-sql-formatter`, format and highlight your first SQL query,
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024).
-- For the Laravel adapter: `laravel-rust` 0.4. If you do not use Laravel, depend on `laravel-rust-sql-formatter-core` instead (zero runtime dependencies).
+- For the Laravel adapter: `laravel-rust` 0.5. If you do not use Laravel, depend on `laravel-rust-sql-formatter-core` instead (zero runtime dependencies).
 
 ## Install
 
 Add the adapter crate:
 
 ```shellscript
-cargo add --git https://github.com/bowerbird-si/laravel-rust-sql-formatter laravel-rust-sql-formatter
+cargo add laravel-rust-sql-formatter
 ```
 
 Or add it directly in `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-sql-formatter = "0.1"
+laravel-rust-sql-formatter = "0.2"
 ```
 
 To use the framework-free core crate without `laravel-rust`:
 
 ```toml
 [dependencies]
-laravel-rust-sql-formatter-core = "0.1"
+laravel-rust-sql-formatter-core = "0.2"
 ```
 
 ## Format, highlight, and compress SQL

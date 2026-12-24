@@ -16,7 +16,7 @@ authors.workspace = true
 
 [dependencies]
 laravel-rust.workspace = true
-laravel-rust-sql-formatter-core = { version = "0.1.0", path = "../laravel-rust-sql-formatter-core" }
+laravel-rust-sql-formatter-core = { version = "0.2.0", path = "../laravel-rust-sql-formatter-core" }
 thiserror.workspace = true
 
 [dev-dependencies]

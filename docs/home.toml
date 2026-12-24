@@ -19,7 +19,7 @@ title = "Comment stripping and compression"
 text = "Removes --, #, and /* ... */ comments while preserving PostgreSQL #>, #>>, and <#> operators, quoted strings, and single-space multi-word keywords."
 
 [[feature]]
-title = "Laravel 0.4 adapter and sql:format command"
+title = "Laravel 0.5 adapter and sql:format command"
 text = "Register SqlFormatterServiceProvider for typed SQL_FORMATTER_* config, bounded query-log formatting via SqlFormatterService, and the sql:format console command."
 
 [[feature]]
