@@ -14,7 +14,7 @@ It ships a zero-dependency framework-free core crate (`laravel-rust-sql-formatte
 
 ```toml
 [dependencies]
-laravel-rust-sql-formatter = "0.2"
+laravel-rust-sql-formatter = "0.3"
 ```
 
 ```rust
@@ -88,7 +88,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-sql-formatter/blob/
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-sql-formatter` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
+| `laravel-rust-sql-formatter` | `laravel-rust` 0.7 | 0.7.0 | 0.7.0 | 1.99 |
 | `laravel-rust-sql-formatter-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
