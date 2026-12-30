@@ -14,7 +14,7 @@ It ships a zero-dependency framework-free core crate (`laravel-rust-sql-formatte
 
 ```toml
 [dependencies]
-laravel-rust-sql-formatter = "0.3"
+laravel-rust-sql-formatter = "0.4"
 ```
 
 ```rust
@@ -70,6 +70,8 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 <!-- /kit:parity -->
 
 ## Differences from PHP
+
+`Tokenizer::tokenize`, `format` and `compress` take valid UTF-8 (`&str`). PHP and Go also accept arbitrary bytes. For raw SQL bytes in Rust, use `SqlFormatter::highlight_bytes` to highlight without reformatting.
 
 - **Default highlighter (`formatter.default_highlighter`):** PHP `new SqlFormatter()` inspects `PHP_SAPI === 'cli'` to switch between `CliHighlighter` and `HtmlHighlighter`. Rust has no `PHP_SAPI` runtime switch; pick a highlighter explicitly (`SqlFormatter::plain()`, `SqlFormatter::html()`, `SqlFormatter::cli()`, or `SqlFormatter::new(...)`) or configure `SQL_FORMATTER_HIGHLIGHTER` in the Laravel adapter.
 - **Standalone PHP CLI script (`cli.binary`):** This library package does not install a standalone `bin/sql-formatter` PHP script; format queries via the library API or the Laravel adapter's `sql:format` console command.

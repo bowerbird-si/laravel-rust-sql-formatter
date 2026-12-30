@@ -3,7 +3,8 @@
 use laravel::Application;
 use laravel::config::Env;
 use laravel_rust_sql_formatter::{
-    HighlighterMode, SqlFormatCommand, SqlFormatterConfig, SqlFormatterService, SqlFormatterServiceProvider,
+    CommandError, HighlighterMode, SqlFormatCommand, SqlFormatterConfig, SqlFormatterService,
+    SqlFormatterServiceProvider,
 };
 
 #[test]
@@ -128,7 +129,22 @@ fn console_command_supports_format_compress_highlight_and_stdin() {
         highlight_only: true,
         no_pre: false,
     };
-    assert!(conflict_cmd.run_with_stdin(&service, None).is_err());
+    assert!(matches!(
+        conflict_cmd.run_with_stdin(&service, None),
+        Err(CommandError::ConflictingFlags)
+    ));
+    let invalid = SqlFormatCommand {
+        compress: false,
+        highlighter: Some("bad".into()),
+        ..conflict_cmd
+    };
+    assert!(matches!(
+        invalid.run_with_stdin(&service, None),
+        Err(CommandError::Config(_))
+    ));
+    let io = CommandError::from(std::io::Error::other("closed"));
+    assert!(matches!(io, CommandError::Stdin(_)));
+    assert_eq!(io.to_string(), "Failed to read stdin: closed");
 }
 
 #[tokio::test]

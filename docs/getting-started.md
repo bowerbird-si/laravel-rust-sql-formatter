@@ -19,14 +19,14 @@ Or add it directly in `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-sql-formatter = "0.3"
+laravel-rust-sql-formatter = "0.4"
 ```
 
 To use the framework-free core crate without `laravel-rust`:
 
 ```toml
 [dependencies]
-laravel-rust-sql-formatter-core = "0.3"
+laravel-rust-sql-formatter-core = "0.4"
 ```
 
 ## Format, highlight, and compress SQL

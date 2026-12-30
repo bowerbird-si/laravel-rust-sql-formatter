@@ -121,10 +121,19 @@ impl<H: Highlighter> SqlFormatter<H> {
         let mut inline_indented = false;
         let mut clause_limit = false;
 
-        let mut cursor = self.tokenizer.tokenize(sql);
-
-        while let Some(token) = cursor.next(Some(TokenType::Whitespace)).cloned() {
-            let prev_non_ws = cursor.sub_cursor().previous(Some(TokenType::Whitespace)).cloned();
+        let cursor = self.tokenizer.tokenize(sql);
+        let tokens = cursor.tokens();
+        let mut previous = None;
+        for (index, token) in tokens.iter().enumerate() {
+            if token.token_type() == TokenType::Whitespace {
+                continue;
+            }
+            let prev_non_ws = previous.replace(token);
+            let following = || {
+                tokens[index + 1..]
+                    .iter()
+                    .filter(|t| t.token_type() != TokenType::Whitespace)
+            };
             let token_value_upper: Option<String> =
                 if prev_non_ws.as_ref().is_some_and(|prev| prev.value() == ".") {
                     None
@@ -205,12 +214,7 @@ impl<H: Highlighter> SqlFormatter<H> {
 
             if token.value() == "(" {
                 let mut length: usize = 0;
-                let mut sub = cursor.sub_cursor();
-                for _ in 1..=250 {
-                    let Some(next) = sub.next(Some(TokenType::Whitespace)) else {
-                        break;
-                    };
-
+                for next in following().take(250) {
                     if next.value() == ")" {
                         inline_parentheses = true;
                         inline_count = 0;
@@ -241,7 +245,7 @@ impl<H: Highlighter> SqlFormatter<H> {
                 }
 
                 // Remove preceding space unless original SQL had whitespace before `(`
-                let prev_token = cursor.sub_cursor().previous(None).cloned();
+                let prev_token = tokens[..index].last();
                 if prev_token.is_some_and(|prev| prev.token_type() != TokenType::Whitespace) {
                     rtrim_spaces(&mut out);
                 }
@@ -345,7 +349,7 @@ impl<H: Highlighter> SqlFormatter<H> {
                     .as_ref()
                     .is_some_and(|prev| prev.token_type() == TokenType::Boundary)
             {
-                let prev_token = cursor.sub_cursor().previous(None).cloned();
+                let prev_token = tokens[..index].last();
                 if prev_token.is_some_and(|prev| prev.token_type() != TokenType::Whitespace) {
                     rtrim_spaces(&mut out);
                 }
@@ -369,7 +373,7 @@ impl<H: Highlighter> SqlFormatter<H> {
                 continue;
             }
 
-            let next_non_ws = cursor.sub_cursor().next(Some(TokenType::Whitespace)).cloned();
+            let next_non_ws = following().next();
             if !next_non_ws.is_some_and(|next| next.token_type() == TokenType::Number) {
                 continue;
             }

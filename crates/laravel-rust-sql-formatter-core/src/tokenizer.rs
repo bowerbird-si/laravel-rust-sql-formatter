@@ -8,6 +8,9 @@ use crate::token::{Token, TokenType};
 
 /// Linear-time SQL tokenizer producing a [`Cursor`] over [`Token`]s.
 ///
+/// Tokenizing, formatting and compressing require valid UTF-8. For raw bytes use
+/// [`crate::SqlFormatter::highlight_bytes`].
+///
 /// Mirrors `Doctrine\SqlFormatter\Tokenizer` while using a hand-written byte scanner with
 /// guaranteed O(n) runtime and no regex backtracking.
 #[derive(Debug, Clone, Copy, Default)]

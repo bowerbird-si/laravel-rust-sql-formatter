@@ -6,6 +6,22 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `SqlFormatCommand::run_with_stdin` returns `CommandError`. Match `ConflictingFlags`, `Stdin` or `Config` to handle each failure separately.
+
+### Migration from 0.3
+
+Update the error type of wrappers around the command.
+
+Before:
+
+    let result: Result<String, ConfigError> = command.run_with_stdin(&service, None);
+
+After:
+
+    let result: Result<String, CommandError> = command.run_with_stdin(&service, None);
+
 ## [0.3.0] - 2026-12-27
 
 Requires `laravel-rust` 0.7 (was 0.5).

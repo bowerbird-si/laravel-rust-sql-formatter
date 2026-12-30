@@ -3,7 +3,7 @@
 use laravel::Application;
 use laravel::config::Env;
 use laravel_rust_sql_formatter::{
-    CliHighlighter, ConfigError, HighlightKey, Highlighter, HighlighterMode, HtmlHighlighter,
+    CliHighlighter, CommandError, HighlightKey, Highlighter, HighlighterMode, HtmlHighlighter,
     SqlFormatCommand, SqlFormatter, SqlFormatterConfig, SqlFormatterService, SqlFormatterServiceProvider,
     TokenType, Tokenizer,
 };
@@ -86,7 +86,7 @@ fn docs_formatting_and_highlighting_examples() {
 }
 
 #[tokio::test]
-async fn docs_cookbook_and_config_examples() -> Result<(), ConfigError> {
+async fn docs_cookbook_and_config_examples() -> Result<(), CommandError> {
     // Recipe 1: slow query with byte cap
     let app = Application::configure()
         .replace_env(Env::default())

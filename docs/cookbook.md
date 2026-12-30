@@ -79,10 +79,10 @@ fn render_debug_sql(sql: &str) -> String {
 
 ```rust
 use laravel_rust_sql_formatter::{
-    ConfigError, SqlFormatCommand, SqlFormatterConfig, SqlFormatterService,
+    CommandError, SqlFormatCommand, SqlFormatterConfig, SqlFormatterService,
 };
 
-fn format_piped_sql(piped: &str) -> Result<String, ConfigError> {
+fn format_piped_sql(piped: &str) -> Result<String, CommandError> {
     let service = SqlFormatterService::new(SqlFormatterConfig::default())?;
     let command = SqlFormatCommand {
         sql: Some("-".to_owned()),
@@ -98,8 +98,8 @@ fn format_piped_sql(piped: &str) -> Result<String, ConfigError> {
 
 **How it works and pitfalls:**
 
-- Combining `--compress` and `--highlight-only` returns `Err(ConfigError)` because compression rewrites whitespace while `--highlight-only` preserves it.
-- Passing an unrecognized `--highlighter` value returns `Err(ConfigError)` before reading or formatting output.
+- Combining `--compress` and `--highlight-only` returns `Err(CommandError::ConflictingFlags)` because compression rewrites whitespace while `--highlight-only` preserves it.
+- Passing an unrecognized `--highlighter` value returns `Err(CommandError::Config(_))` when formatting or highlighting. An unreadable input stream returns `CommandError::Stdin`.
 
 ## Recipe 4: Build a custom `Highlighter` for audit redaction
 

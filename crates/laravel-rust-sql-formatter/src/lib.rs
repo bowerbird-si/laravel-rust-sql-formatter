@@ -39,7 +39,7 @@ mod service;
 
 pub use laravel_rust_sql_formatter_core::*;
 
-pub use command::SqlFormatCommand;
+pub use command::{CommandError, SqlFormatCommand};
 pub use config::{ConfigError, DEFAULT_MAX_LOGGED_SQL_BYTES, HighlighterMode, SqlFormatterConfig};
 pub use provider::SqlFormatterServiceProvider;
 pub use service::SqlFormatterService;

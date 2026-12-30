@@ -107,6 +107,8 @@ fn compress_query() -> String {
 
 ## Tokenizing directly with `Tokenizer` and `Cursor`
 
+`Tokenizer::tokenize`, `format` and `compress` take valid UTF-8 (`&str`). PHP and Go also accept arbitrary bytes. For raw SQL bytes in Rust, use `SqlFormatter::highlight_bytes` to highlight without reformatting.
+
 Use `Tokenizer` and `Cursor` when you need token-level inspection without rendering output:
 
 ```rust

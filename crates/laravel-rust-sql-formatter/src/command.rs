@@ -9,6 +9,22 @@ use laravel::container::Inject;
 use crate::config::{ConfigError, HighlighterMode};
 use crate::service::SqlFormatterService;
 
+/// Failure from [`SqlFormatCommand::run_with_stdin`].
+/// Match `CommandError::ConflictingFlags` to report incompatible options.
+#[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
+pub enum CommandError {
+    /// Compression and highlighting alone cannot be combined.
+    #[error("The \"--compress\" and \"--highlight-only\" flags cannot be combined.")]
+    ConflictingFlags,
+    /// The input stream could not be read as UTF-8.
+    #[error("Failed to read stdin: {0}")]
+    Stdin(#[from] std::io::Error),
+    /// An invalid highlighter was requested.
+    #[error(transparent)]
+    Config(#[from] ConfigError),
+}
+
 /// Format, syntax-highlight, or compress a SQL statement from an argument or stdin.
 ///
 /// Replaces the standalone `bin/sql-formatter` script in PHP `doctrine/sql-formatter`.
@@ -45,17 +61,15 @@ impl SqlFormatCommand {
     ///
     /// # Errors
     ///
-    /// Returns [`ConfigError`] when mutually exclusive flags, an unknown highlighter mode, or
+    /// Returns [`CommandError`] when mutually exclusive flags, an unknown highlighter mode, or
     /// unreadable stdin are supplied.
     pub fn run_with_stdin(
         &self,
         service: &SqlFormatterService,
         stdin_override: Option<&str>,
-    ) -> Result<String, ConfigError> {
+    ) -> Result<String, CommandError> {
         if self.compress && self.highlight_only {
-            return Err(ConfigError::new(
-                "The \"--compress\" and \"--highlight-only\" flags cannot be combined.",
-            ));
+            return Err(CommandError::ConflictingFlags);
         }
 
         // An argument other than `-` is the statement; otherwise read the override or stdin.
@@ -65,9 +79,7 @@ impl SqlFormatCommand {
                 Some(s) => Cow::Borrowed(s),
                 None => {
                     let mut buf = String::new();
-                    std::io::stdin()
-                        .read_to_string(&mut buf)
-                        .map_err(|err| ConfigError::new(format!("Failed to read stdin: {err}")))?;
+                    std::io::stdin().read_to_string(&mut buf)?;
                     Cow::Owned(buf)
                 }
             },
